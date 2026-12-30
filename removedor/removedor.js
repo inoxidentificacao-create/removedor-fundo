@@ -5,8 +5,9 @@ import { avaliar, SELOS } from '../motor/avisos.js';
 import { desenhar, gerarArquivo, prepararCamada } from '../motor/desenho.js';
 import { nomeDeSaida, nomesUnicos, zip } from '../motor/saida.js';
 import { ligarAjuste } from './ajustar.js';
+import { ligarPausa } from '../tela.js';
 
-const VERSAO = '2.0.0';
+const VERSAO = '2.1.0';
 const $ = id => document.getElementById(id), criar = (tag, props, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
 const ABAS = { todas: 'Todas', prontas: 'Prontas', revisar: 'Revisar', outra: 'Pedir outra' };
 let fotos = [], aba = 'todas', numero = 0, aberto = false, programaPronto = false, andando = false, guardado = false, emUso;
@@ -232,7 +233,7 @@ $('repetir').onclick = ligar;
 // então a conferência é feita lá e chega aqui como um prazo. O programa em si é público e não contém dado de ninguém.
 if (!(+localStorage.getItem('identifica.passe') > Date.now())) { location.replace('../#removedor'); await new Promise(() => {}); }
 
-situar('Abrindo');
+ligarPausa(); situar('Abrindo');
 await instalar().catch(erro => console.warn('Sem service worker:', erro.message)); // sem ele o app funciona, só que mais devagar e com internet
 aberto = true; for (const b of document.querySelectorAll('[data-escolher]')) b.disabled = false;
 await ligar();

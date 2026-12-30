@@ -8,6 +8,13 @@ export function mostrar(titulo, ...partes) {
   const h = $('tela').querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
 }
 
+// O botão que para o desenho da capa. A escolha vale para todas as telas neste computador.
+export function ligarPausa() {
+  const PARADA = 'identifica.parada', b = $('pausar'), parar = sim => { document.documentElement.toggleAttribute('data-parada', sim); b.ariaLabel = sim ? 'Continuar a animação' : 'Pausar a animação'; };
+  parar(!!localStorage.getItem(PARADA));
+  b.onclick = () => { const sim = !localStorage.getItem(PARADA); sim ? localStorage.setItem(PARADA, 1) : localStorage.removeItem(PARADA); parar(sim); };
+}
+
 // O botão responde na hora, não aceita o segundo clique e volta ao normal no fim, dando certo ou não.
 export async function ocupar(botao, texto, tarefa) {
   if (botao.disabled) return;

@@ -1,4 +1,4 @@
-// Monta as pastas terceiros/, modelo/ e o arquivo motor/pesados.js a partir dos pacotes originais.
+// Monta as pastas terceiros/, modelo/ e o arquivo motor/pesados.js a partir dos pacotes originais. A letra dos títulos é à parte: ferramentas/titulo.py.
 // Só é preciso rodar ao trocar de versão:
 //   npm install onnxruntime-web @mediapipe/tasks-vision pdfjs-dist libheif-js @fontsource/ibm-plex-sans   (fora deste repositório)
 //   node ferramentas/terceiros.mjs <node_modules> <modelo.onnx> <face_landmarker.task>
@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 const [pacotes, modelo, rosto] = process.argv.slice(2), raiz = path.join(import.meta.dirname, '..'), PARTE = 40_000_000; // o GitHub recusa arquivo acima de 100 MB
 const gravar = (nome, dados) => { const f = path.join(raiz, nome); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, dados); return nome; };
 const copiar = (de, para) => gravar(para, fs.readFileSync(path.join(pacotes, de)));
-for (const p of ['terceiros', 'modelo']) fs.rmSync(path.join(raiz, p), { recursive: true, force: true });
+for (const p of ['terceiros/ort', 'terceiros/mediapipe', 'terceiros/plex', 'terceiros/pdfjs', 'terceiros/libheif', 'modelo']) fs.rmSync(path.join(raiz, p), { recursive: true, force: true });
 
 // Leves: entram junto com o app.
 copiar('onnxruntime-web/dist/ort.wasm.min.mjs', 'terceiros/ort/ort.wasm.min.mjs');

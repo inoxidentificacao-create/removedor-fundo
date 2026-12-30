@@ -49,7 +49,6 @@ a.principal { display: inline-grid; place-items: center; min-height: 40px; borde
 
 /* ---------- topo e rodapé ---------- */
 .topo { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 64px; padding-inline: var(--margem); }
-.topo::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--fita); transform-origin: 0 0; animation: esticar 700ms var(--chegar); }
 .topo nav { display: flex; align-items: center; gap: 24px; min-width: 0; }
 .topo nav a { color: var(--apoio); line-height: 40px; text-decoration: none; }
 .topo #quem { color: var(--apoio); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -92,11 +91,10 @@ dialog[open]::backdrop { animation: surgir 200ms ease-out; }
 .recado { padding: 12px 16px; border-radius: 10px; background: var(--claro); }
 
 /* ---------- capa: degradê, nome e desenho ---------- */
-.capa { position: relative; overflow: hidden; color: #fff; background: radial-gradient(var(--luz), #F1511B 0, #D23F24 16%, #A32A3C 36%, #741646 58%, #490B42 80%, #330830 100%); }
-.capa::before { content: ''; position: absolute; inset: 0; background: radial-gradient(var(--luz), rgb(255 160 90 / .55), rgb(255 138 61 / 0) 42%); animation: brasear 5.4s ease-in-out infinite alternate; }
+.capa { position: relative; overflow: hidden; color: #fff; background: radial-gradient(var(--luz), #F66A2C 0, #DE4A22 14%, #A92E3A 35%, #751746 57%, #490B42 80%, #330830 100%); }
 .lema { position: relative; z-index: 1; }
-.nome { line-height: 1; letter-spacing: -.035em; }
-.palavras { list-style: none; display: flex; flex-wrap: wrap; padding: 0; font-weight: 500; }
+.nome { width: fit-content; line-height: 1; letter-spacing: -.035em; }
+.palavras { list-style: none; display: flex; flex-wrap: wrap; width: fit-content; padding: 0; font-weight: 500; }
 .palavras li { display: flex; align-items: center; }
 /* O sinal de mais é desenhado, para girar um quarto de volta sem sair do lugar. */
 .mais { display: inline-block; flex: none; width: .62em; height: .62em; color: var(--brasa); background: linear-gradient(currentColor, currentColor) 50% / 100% .17em no-repeat, linear-gradient(currentColor, currentColor) 50% / .17em 100% no-repeat; animation: engrenar 7.2s var(--chegar) infinite; }
@@ -112,20 +110,20 @@ dialog[open]::backdrop { animation: surgir 200ms ease-out; }
 .traco { stroke: var(--traco); } .detalhe { stroke: var(--detalhe); } .cheio { fill: var(--detalhe); }
 
 /* A cena anda em passos de 3,6 s: a cada passo um pedido cruza o leitor. A volta completa, com os quatro, leva 14,4 s.
-   Todos começam 0,8 s adiantados: assim o primeiro quadro, que fica na tela de quem pausou, já mostra um pedido pronto. */
+   Todos começam 0,8 s adiantados: assim o primeiro quadro, que fica na tela de quem pausou, já mostra um pedido pronto.
+   steps() faz o movimento contínuo mudar 30 vezes por segundo, e não 60: a vista não percebe e o computador trabalha um terço. */
 .cena { position: absolute; bottom: 0; overflow: visible; }
-.pedido { transform: translateX(200px); animation: andar 14.4s linear -.8s infinite; }
+.pedido { transform: translateX(200px); animation: andar 14.4s steps(432) -.8s infinite; }
 .pedido:nth-child(2) { transform: translateX(350px); animation-delay: -4.4s; } .pedido:nth-child(3) { transform: translateX(500px); animation-delay: -8s; } .pedido:nth-child(4) { transform: translateX(650px); animation-delay: -11.6s; }
 .cena .antes { --traco: #FFE3D6; --detalhe: #FFE3D6; } .cena .antes rect { fill: #45103D; stroke: #FFCDB5; stroke-width: 2; stroke-dasharray: 5 5; }
 .cena .depois { --traco: var(--roxo); --detalhe: var(--laranja); } .cena .depois rect { fill: #fff; }
-.brilho { animation: fluir 3.6s linear -.8s infinite; }
-.cintas { transform-origin: 84px 248px; animation: rolar 15.7s linear infinite; }
+.brilho { animation: fluir 3.6s steps(108) -.8s infinite; }
+.cintas { transform-origin: 84px 248px; animation: rolar 15.7s steps(471) infinite; }
 .pronto { transform-origin: 540px 218px; animation: subir 3.6s ease-out -.8s infinite; }
 .feixe { animation: ler 3.6s linear -.8s infinite; }
-.olhar { animation: seguir 3.6s linear -.8s infinite; }
+.olhar { animation: seguir 3.6s steps(18) -.8s infinite; }
 .olhos { transform-box: fill-box; transform-origin: 50% 50%; animation: piscar 3.6s linear -.8s infinite; }
-.cabeca { transform-origin: 300px 210px; animation: virar 3.6s ease-in-out -.8s infinite; }
-@keyframes brasear { from { opacity: .35; } }
+.cabeca { transform-origin: 300px 210px; animation: virar 3.6s steps(18) -.8s infinite; }
 @keyframes engrenar { 0%, 80% { transform: none; } 92%, 100% { transform: rotate(90deg); } }
 @keyframes andar { from { transform: translateX(30px); } to { transform: translateX(630px); } }
 @keyframes fluir { to { transform: translateX(150px); } }
@@ -144,14 +142,22 @@ dialog[open]::backdrop { animation: surgir 200ms ease-out; }
 @keyframes rolar-para-dentro { from { transform: translateX(-280px); } }
 @keyframes levantar { from { transform: translateY(150px); } }
 @keyframes entrar-em-cena { from { transform: translateX(260px); } }
-[data-parada] .capa *, [data-parada] .capa::before { animation-play-state: paused; }
-[data-parada] .cena > g { animation: none; }
+[data-parada] .capa * { animation-play-state: paused; }
+[data-parada] :is(.bobina, .fita, .atendente, .braco, .visitante, .antes, .depois) { animation: none; }
+
+/* Da entrada para o início (e na saída) a capa encolhe ou cresce, em vez de piscar. */
+.capa { view-transition-name: capa; } .nome { view-transition-name: nome; } .palavras { view-transition-name: palavras; } [data-tela=inicio] .topo { view-transition-name: conta; }
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation-duration: 560ms; animation-timing-function: var(--chegar); }
+::view-transition-group(capa) { overflow: clip; }
+::view-transition-old(root) { animation-duration: 140ms; }
+::view-transition-old(capa), ::view-transition-new(capa) { height: 100%; object-fit: cover; object-position: 100% 100%; animation-duration: 160ms; }
 
 /* ---------- a mesma moldura muda conforme a tela ---------- */
 body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
 [data-tela=gestao] .capa { display: none; }
 [data-tela=inicio] .topo { position: absolute; inset: 0 0 auto; z-index: 2; color: #fff; }
-[data-tela] .topo::after, [data-tela=inicio] :is(.marca, #inicio), [data-tela=porta] .topo { display: none; }
+[data-tela=inicio] :is(.marca, #inicio), [data-tela=porta] .topo { display: none; }
 [data-tela=inicio] .topo nav { margin-left: auto; }
 [data-tela=inicio] .topo :is(#quem, .texto) { color: #fff; }
 [data-tela=inicio] .topo :focus-visible { outline-color: #fff; }
@@ -258,6 +264,7 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
   .futuras { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 767px) {
+  .pausar { bottom: 0; }
   [data-tela=inicio] .capa { --luz: 90% 74% at 62% 90%; height: 282px; }
   [data-tela=inicio] .lema { padding-top: 62px; }
   [data-tela=inicio] .nome { font-size: 36px; }
@@ -287,4 +294,4 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
   .historico li { grid-template-columns: 1fr; }
   .janela { padding: 12px 24px 24px; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .pausar { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; } .pausar { display: none; } }

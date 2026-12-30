@@ -11,5 +11,6 @@ Built with DINOv3.
 | PDF.js 6.5.438 | abre foto que vem em PDF | Mozilla | Apache 2.0, em `pdfjs-LICENSE.txt`; decodificadores nos arquivos `pdfjs-*.txt` |
 | libheif-js 1.23.7 (libheif e libde265), sem modificação | abre foto HEIC de iPhone | struktur AG e contribuidores; código-fonte em `github.com/strukturag/libheif` e `github.com/catdad-experiments/libheif-js` | LGPL 3.0, em `libheif-LICENSE.txt` |
 | IBM Plex Sans 6.0.1 | letra da tela | IBM | SIL Open Font License 1.1, em `ibm-plex-LICENSE.txt` |
+| Hubot Sans 6.0.3 | letra dos títulos e do nome | GitHub | SIL Open Font License 1.1, em `hubot-sans-LICENSE.txt`. **Modificada**: uma largura e um peso só, com as letras do português, e por isso com outro nome (Identifica Titulo) |
 
-`ferramentas/terceiros.mjs` mostra exatamente como cada arquivo foi montado a partir do pacote original.
+`ferramentas/terceiros.mjs` e `ferramentas/titulo.py` mostram exatamente como cada arquivo foi montado a partir do pacote original.
