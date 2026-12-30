@@ -121,21 +121,21 @@ dialog[open]::backdrop { animation: surgir 200ms ease-out; }
 /* A cena conta o atendimento em 9,6 s, um atendente de cada vez: imprimir (até 33%), validar no leitor (até 67%) e entregar.
    O crachá anda sempre junto da mão, então nunca passa por cima de um braço. Parada, a cena mostra os três já prontos. */
 .cena { --volta: 9.6s; position: absolute; bottom: 0; overflow: visible; }
-.azul { --c1: #0073CF; --c2: #005A9F; --c3: #BFE0FB; --c4: #2B8EE0; } .camisa-aperam { --c1: #D6D3CE; --c2: #ABA69E; --c3: #7D7A75; --c4: #EAE8E4; }
+.camisa-aperam { --c1: #B9BCC2; --c2: #8D9199; --c3: #6C6F77; --c4: #CED2D7; }
 .c1 { fill: var(--c1); } .c2 { fill: none; stroke: var(--c2); stroke-width: 2.4; } .c3 { fill: var(--c3); } .c4 { fill: var(--c4); stroke: var(--c2); stroke-width: 1.6; stroke-linejoin: round; }
 .juntos { font: 600 38px Titulo, 'Segoe UI', system-ui, sans-serif; letter-spacing: -.02em; word-spacing: .06em; fill: #fff; } .soma { fill: var(--laranja); font-weight: 700; }
 .m1 { animation: imprimir var(--volta) infinite; }
 .luzes { animation: imprimindo var(--volta) infinite; }
-.m2 { transform-origin: 253px 313px; animation: validar var(--volta) infinite; }
+.m2 { transform-origin: 306px 313px; animation: validar var(--volta) infinite; }
 .aceso { animation: acender var(--volta) infinite; }
 .ondas { animation: ouvir var(--volta) infinite; }
-.valido { transform-origin: 402px 300px; animation: aprovar var(--volta) infinite; }
-.m3 { transform-origin: 627px 306px; animation: entregar var(--volta) infinite; }
-/* Cada um olha para o que está fazendo, pisca no seu tempo, e o terceiro agradece com a cabeça. */
-.olhos { transform-box: fill-box; transform-origin: 50% 50%; animation: piscar 4.8s linear infinite, var(--olhar, none) var(--volta) infinite; }
-.p1 .olhos { --olhar: olhar-impressora; } .p2 .olhos { --olhar: olhar-leitor; animation-delay: -1.7s, 0s; } .p3 .olhos { --olhar: olhar-visita; animation-delay: -3.1s, 0s; } .v2 .olhos { --olhar: olhar-cracha; animation-delay: -.8s, 0s; }
+.valido { transform-origin: 455px 300px; animation: aprovar var(--volta) infinite; }
+.m3 { transform-origin: 696px 306px; animation: entregar var(--volta) infinite; }
+/* Cada atendente olha para o computador e depois para o que está fazendo, e pisca no seu tempo. Quem espera acompanha com a cabeça, e o terceiro agradece. */
+.palpebras { opacity: 0; animation: piscar 4.8s infinite; } .p2 .palpebras { animation-delay: -1.7s; } .p3 .palpebras { animation-delay: -3.1s; }
+.pupilas { animation: var(--olhar) var(--volta) infinite; } .p1 { --olhar: olhar-impressora; } .p2 { --olhar: olhar-leitor; } .p3 { --olhar: olhar-visita; }
 .p2 .cabeca { transform-origin: 0 -20px; animation: inclinar var(--volta) infinite; }
-.v1 .cabeca { transform-origin: 716px 236px; animation: agradecer var(--volta) infinite; }
+.v1 .cabeca { transform-origin: 716px 236px; animation: agradecer var(--volta) infinite; } .v2 .cabeca { transform-origin: 0 -20px; animation: acompanhar var(--volta) infinite; }
 @keyframes engrenar { 0%, 80% { transform: none; } 92%, 100% { transform: rotate(90deg); } }
 @keyframes imprimir { 0%, 2% { transform: none; animation-timing-function: ease-in; } 6%, 19% { transform: translateY(130px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); } 26%, 100% { transform: none; } }
 @keyframes imprimindo { 0%, 6%, 9%, 12%, 15%, 18%, 100% { opacity: 1; } 7.5%, 10.5%, 13.5%, 16.5% { opacity: .25; } }
@@ -149,12 +149,12 @@ dialog[open]::backdrop { animation: surgir 200ms ease-out; }
 /* Chegada, uma vez só: quem vai ser atendido entra pela direita. */
 .visita { animation: entrar-em-cena 900ms var(--chegar) 150ms both; } .v2 { animation-delay: 270ms; }
 @keyframes entrar-em-cena { from { transform: translateX(420px); } }
-@keyframes piscar { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.1); } }
-@keyframes olhar-impressora { 0%, 2%, 37%, 100% { translate: none; } 5%, 19% { translate: -2.5px 3px; } 24%, 33% { translate: -4px -.5px; } }
-@keyframes olhar-leitor { 0%, 34%, 58%, 100% { translate: none; } 38%, 53% { translate: -1px 3.5px; } }
-@keyframes olhar-visita { 0%, 66%, 100% { translate: none; } 70%, 97% { translate: 4px .5px; } }
-@keyframes olhar-cracha { 0%, 70%, 100% { translate: none; } 75%, 96% { translate: -2.5px 2px; } }
+@keyframes piscar { 0%, 95.9%, 99.1%, 100% { opacity: 0; } 96%, 99% { opacity: 1; } }
+@keyframes olhar-impressora { 0%, 2%, 38%, 48%, 84%, 100% { transform: none; } 5%, 19% { transform: translate(1.8px, 2.2px); } 24%, 34% { transform: translate(2.6px, -.2px); } 52%, 80% { transform: translate(-2.2px, 1.6px); } }
+@keyframes olhar-leitor { 0%, 4%, 26%, 34%, 60%, 100% { transform: none; } 8%, 22% { transform: translate(-2.4px, 1.6px); } 38%, 55% { transform: translate(.8px, 2.6px); } }
+@keyframes olhar-visita { 0%, 14%, 40%, 65%, 100% { transform: none; } 18%, 36% { transform: translate(-2.2px, 1.6px); } 69%, 97% { transform: translate(2.7px, .2px); } }
 @keyframes inclinar { 0%, 35%, 60%, 100% { transform: none; } 41%, 52% { transform: rotate(-2.5deg); } }
+@keyframes acompanhar { 0%, 24%, 64%, 100% { transform: none; } 34%, 56% { transform: rotate(-3deg); } }
 @keyframes agradecer { 0%, 84%, 95%, 100% { transform: none; } 87.5%, 91.5% { transform: rotate(-2.5deg) translateY(3px); } 89.5% { transform: translateY(.5px); } }
 [data-parada] .capa * { animation-play-state: paused; }
 [data-parada] .visita { animation: none; }
@@ -177,7 +177,7 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
 [data-tela=porta] { grid-template: 'topo topo' auto 'capa tela' 1fr 'capa pe' auto / minmax(0, 1.42fr) minmax(420px, 1fr); }
 [data-tela=porta] > header { display: contents; }
 [data-tela=porta] .topo { grid-area: topo; }
-[data-tela=porta] .capa { grid-area: capa; --luz: 95% 76% at 62% 84%; --lado: clamp(32px, 4.6vw, 88px); }
+[data-tela=porta] .capa { grid-area: capa; --luz: 95% 76% at 56% 84%; --lado: clamp(32px, 4.6vw, 88px); }
 [data-tela=porta] .lema { padding: clamp(32px, 7vh, 80px) var(--lado); }
 [data-tela=porta] .nome { font-size: clamp(56px, 6.2vw, 108px); }
 [data-tela=porta] .palavras { gap: 8px 28px; margin-top: clamp(16px, 2.4vh, 28px); font-size: clamp(18px, 1.5vw, 24px); }
@@ -196,7 +196,7 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
 [data-tela=porta] .pe { grid-area: pe; width: min(100%, 504px); margin-inline: auto; padding-inline: 48px; }
 
 /* início: a capa vira faixa e as caixas vêm logo abaixo. A cena ocupa o que sobra ao lado do nome e pode entrar na margem direita. */
-[data-tela=inicio] .capa { --luz: 46% 118% at 78% 78%; --lado: var(--margem); --letra: clamp(48px, 5vw, 64px); --alta: clamp(248px, min(38vh, 27vw), 396px); --larga: calc(var(--alta) * 2.762); --vao: calc(var(--margem) + var(--letra) * 6.2 + 28px); height: var(--alta); }
+[data-tela=inicio] .capa { --luz: 48% 118% at 72% 78%; --lado: var(--margem); --letra: clamp(48px, 5vw, 64px); --alta: clamp(248px, min(38vh, 27vw), 396px); --larga: calc(var(--alta) * 2.867); --vao: calc(var(--margem) + var(--letra) * 6.2 + 28px); height: var(--alta); }
 [data-tela=inicio] .lema { padding: calc(var(--alta) * .2) var(--lado) 0; }
 [data-tela=inicio] .nome { font-size: var(--letra); }
 [data-tela=inicio] .palavras { gap: 6px 22px; margin-top: 14px; font-size: clamp(16px, 1.45vw, 18px); }
@@ -275,7 +275,7 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
   [data-tela=porta] .nome { font-size: clamp(30px, 5.4vw, 46px); }
   [data-tela=porta] .palavras { gap: 4px 14px; margin-top: 10px; font-size: clamp(13px, 1.9vw, 16px); }
   /* o formulário é mais alto que a janela: a cena para no fim da parte visível e o balcão continua até embaixo */
-  [data-tela=porta] .cena { bottom: auto; top: max(112px, 100dvh - 60px - 18.1vw); max-height: none; }
+  [data-tela=porta] .cena { bottom: auto; top: max(112px, 100dvh - 60px - 17.45vw); max-height: none; }
   .porta { padding: 24px; }
   [data-tela=porta] .pe { padding: 8px 24px 16px; }
 }
@@ -285,16 +285,16 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
   .porta h1 { font-size: clamp(22px, 7.1vw, 26px); }
   [data-tela=porta] main { align-items: start; }
   [data-tela=porta] .pe { padding-inline: 24px; }
-  [data-tela=porta] .capa { --lado: 24px; --letra: clamp(38px, 11.6vw, 64px); --alta: min(36.3vw, 260px); height: calc(var(--letra) * 1.4 + 62px + var(--alta)); }
+  [data-tela=porta] .capa { --lado: 24px; --letra: clamp(38px, 11.6vw, 64px); --alta: min(34.9vw, 260px); height: calc(var(--letra) * 1.4 + 62px + var(--alta)); }
   [data-tela=porta] .lema { padding-block: 26px 0; }
   [data-tela=porta] .nome { font-size: var(--letra); }
   [data-tela=porta] .palavras { gap: 4px clamp(12px, 4.4vw, 24px); margin-top: 12px; font-size: clamp(14px, 4vw, 20px); }
-  [data-tela=porta] .cena { left: auto; right: 50%; translate: 50%; width: calc(var(--alta) * 2.762); max-height: none; }
+  [data-tela=porta] .cena { left: auto; right: 50%; translate: 50%; width: calc(var(--alta) * 2.867); max-height: none; }
 }
 @media (max-width: 899px) {
   .futuras { grid-template-columns: repeat(2, 1fr); }
   /* o nome fica em cima e a cena, inteira, embaixo */
-  [data-tela=inicio] .capa { --luz: 90% 74% at 66% 86%; --letra: clamp(36px, 10vw, 52px); --alta: min(36.3vw, 260px, max(46vh, 130px)); height: calc(var(--letra) + 74px + var(--alta)); }
+  [data-tela=inicio] .capa { --luz: 95% 74% at 56% 86%; --letra: clamp(36px, 10vw, 52px); --alta: min(34.9vw, 260px, max(46vh, 130px)); height: calc(var(--letra) + 74px + var(--alta)); }
   [data-tela=inicio] .lema { padding-top: 24px; }
   [data-tela=inicio] .palavras { gap: 4px 14px; margin-top: 10px; font-size: clamp(14px, 3.7vw, 18px); }
   [data-tela=inicio] .cena { right: 50%; translate: 50%; width: var(--larga); }
@@ -310,7 +310,7 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
   .topo:has(#atualizar:not([hidden])) #quem { display: none; }
   /* no desenho pequeno, a frase do balcão cresce para continuar legível */
   .juntos { font-size: 52px; }
-  .pausar { bottom: -7px; }
+  .pausar, [data-tela=inicio] .pausar { bottom: -7px; }
   .inicio { padding-top: 28px; }
   .caixas { gap: 16px; margin-top: 20px; }
   .caixas a { grid-template-columns: clamp(92px, 27vw, 112px) minmax(0, 1fr) 14px; gap: clamp(12px, 4.4vw, 18px); padding-right: 18px; }

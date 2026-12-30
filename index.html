@@ -35,73 +35,108 @@
       <ul class="palavras"><li><i class="mais"><span class="oculto">Mais </span></i>Rápido</li><li><i class="mais"><span class="oculto">Mais </span></i>Eficiente</li><li><i class="mais"><span class="oculto">Mais </span></i>Praticidade</li></ul>
       <p class="oculto">Juntos somos mais</p>
     </div>
-    <svg class="cena" viewBox="-14 40 1160 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+    <svg class="cena" viewBox="-14 40 1204 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="inox" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".12" stop-color="#F1EFEC"/><stop offset=".78" stop-color="#D3CFC8"/><stop offset="1" stop-color="#E6E4E0"/></linearGradient>
         <linearGradient id="balcao" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="368" y2="520"><stop stop-color="#4F1760"/><stop offset="1" stop-color="#260A2D"/></linearGradient>
         <linearGradient id="caixa" x2="0" y2="1"><stop stop-color="#46444B"/><stop offset="1" stop-color="#25232A"/></linearGradient>
         <linearGradient id="fume" x2="1"><stop stop-color="#3A383F"/><stop offset="1" stop-color="#85838A"/></linearGradient>
+        <linearGradient id="tampa" x2="0" y2="1"><stop stop-color="#616365"/><stop offset="1" stop-color="#45474A"/></linearGradient>
         <!-- O crachá da usina: deitado, foto de um lado e nome do outro -->
         <g id="cracha">
           <rect x="-32" y="-21" width="64" height="42" rx="5" fill="#fff"/><rect x="-26" y="-14" width="21" height="28" rx="2.500" fill="#D28AC8"/><circle cx="-15.500" cy="-4" r="5.500" fill="#6B1F7C"/><path d="M-25 14c0-9 4-12 9.500-12S-6 5-6 14z" fill="#6B1F7C"/>
           <path d="M3-10h22" stroke="#E05206" stroke-width="5"/><path d="M3 1h22M3 9.500h14" stroke="#C7C2B9" stroke-width="3.500"/>
         </g>
-        <!-- A camisa de botão, de frente. A cor vem de quem veste: .azul ou .camisa-aperam -->
-        <g id="camisa">
-          <path class="c1" d="M-26-2C-40 4-52 8-62 12-72 30-76 60-76 100L-78 180H78L76 100C76 60 72 30 62 12 52 8 40 4 26-2Q0 12-26-2z"/>
-          <path class="c1" d="M-60 11C-86 18-104 38-110 64L-118 98-78 108-70 62zM60 11C86 18 104 38 110 64L118 98 78 108 70 62z"/>
-          <path class="c2" d="M-76 104-70 60M76 104 70 60M-117 93-78 103M117 93 78 103M7 24V180"/><path class="c3" d="M0 49.400a2.600 2.600 0 1 0 .1 0M0 83.400a2.600 2.600 0 1 0 .1 0M0 117.400a2.600 2.600 0 1 0 .1 0"/>
+        <!-- Camiseta azul-marinho de gola redonda, com um escudo simples no peito, sem nome -->
+        <g id="camiseta">
+          <g fill="#1D2650" stroke="#35417C" stroke-width="2" stroke-linejoin="round"><path d="M-58 11C-86 18-104 38-110 64L-118 98-78 108-68 62zM58 11C86 18 104 38 110 64L118 98 78 108 68 62z"/><path d="M-32-6C-42 2-52 7-62 11-72 30-76 60-76 100L-78 180H78L76 100C76 60 72 30 62 11 52 7 42 2 32-6 26 22-26 22-32-6z"/><path d="M-116.500 91-79 101M116.500 91 79 101" fill="none"/></g>
+          <path d="M34 25 45 29V39C45 46 40 50 34 52 28 50 23 46 23 39V29z" fill="#1D2650"/><path d="M34 25 45 29V39C45 46 40 50 34 52z" fill="#ECC200"/><path d="M34 25 45 29V39C45 46 40 50 34 52 28 50 23 46 23 39V29z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
         </g>
-        <path id="gola" class="c4" d="M-22-10 0 20-18 38-40 4zM22-10 0 20 18 38 40 4z"/>
+        <path id="gola" d="M-36-8C-30 28 30 28 36-8L27-13C23 15-23 15-27-13z" fill="#27316A" stroke="#35417C" stroke-width="1.600" stroke-linejoin="round"/>
+        <!-- Computador visto por trás, virado para quem atende -->
+        <g id="monitor">
+          <path d="M-9-40h15v36h-15z" fill="#3B3D41"/><path d="M-27-5h50l8 6h-66z" fill="#4A4C50" stroke="#4A4C50" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M-43-87 39-95V-29L-43-34z" fill="url(#tampa)" stroke="#7E8184" stroke-width="5" stroke-linejoin="round"/><path d="M43.500-96V-28" stroke="#E4EEF9" stroke-width="3.400" stroke-linecap="round"/>
+          <path d="M-2-72v20M-12-62h20" stroke="#E05206" stroke-width="5"/>
+        </g>
+        <!-- Fone de ouvido com microfone -->
+        <g id="fone"><path d="M-48-88C-48-134-28-158 0-158S48-134 48-88" stroke="#F1EFEC" stroke-width="6" fill="none"/><rect x="-56" y="-95" width="15" height="31" rx="7.500" fill="#E05206"/><rect x="41" y="-95" width="15" height="31" rx="7.500" fill="#E05206"/><path d="M-49-65c0 19 9 29 23 29" stroke="#F1EFEC" stroke-width="3.600" fill="none" stroke-linecap="round"/><ellipse cx="-23" cy="-36" rx="6.500" ry="4.200" fill="#F1EFEC"/></g>
       </defs>
 
-      <!-- Atendente 1, camisa azul: cuida da impressora -->
-      <g class="pessoa p1"><g transform="translate(158 207) scale(.88)">
-        <path transform="translate(-105 -202)" d="M105 34c30-6 60 16 62 46 14 18 12 50-6 62-10 20-32 24-56 22-24 2-46-2-56-22-18-12-20-44-6-62 2-30 32-52 62-46z" fill="#331515"/>
-        <path d="M114 97 82 105 84 180H118z" fill="#A9704D"/>
-        <g class="azul"><use href="#camisa"/></g><path d="M-20-44h40v36L0 20-20-8z" fill="#8A5638"/><use href="#gola" class="azul"/>
-        <g class="cabeca" transform="translate(-105 -202)">
-          <path d="M65 118c0-34 16-50 40-50s40 16 40 50c0 34-17 58-40 58s-40-24-40-58z" fill="#A9704D"/><path d="M64 116c-2-30 14-54 41-54s43 24 41 54c-8-20-20-32-41-32s-33 12-41 32z" fill="#331515"/><circle cx="64" cy="146" r="5" fill="#E05206"/><circle cx="146" cy="146" r="5" fill="#E05206"/>
-          <g class="olhos"><ellipse cx="90" cy="121" rx="4" ry="5" fill="#1C0E1C"/><ellipse cx="120" cy="121" rx="4" ry="5" fill="#1C0E1C"/></g>
-          <path d="M82 107q8-5 15-1M113 106q8-4 15 1" stroke="#1C0E1C" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M106 125q4 8-2 10" stroke="#8A5638" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M92 146q13 12 26 0z" fill="#fff" stroke="#5E1F1A" stroke-width="2.500" stroke-linejoin="round"/>
-        </g>
-      </g></g>
-
-      <!-- Atendente 2, camisa Aperam: valida no leitor -->
-      <g class="pessoa p2"><g transform="translate(347 200) scale(.9)">
-        <path d="M-56-64c-4-52 14-84 56-84s60 32 56 84c-1 16 4 30 8 44-20 12-108 12-128 0 4-14 9-28 8-44z" fill="#1C0E1C"/>
-        <path d="M-99 98-103 126" stroke="#D79A6E" stroke-width="29" stroke-linecap="round"/><path d="M114 97 82 105 84 180H118z" fill="#D79A6E"/>
-        <g class="camisa-aperam"><use href="#camisa"/><path class="c2" d="M-60 78v40h40V78M20 78v40h40V78M-62 62h44M18 62h44"/><path d="M-62 77h44M18 77h44" stroke="#E05206" stroke-width="4.500"/></g>
-        <rect x="21" y="38" width="44" height="17" rx="1.500" fill="#fff"/><image href="marcas/aperam.webp" x="25" y="41.200" width="36" height="10.500"/>
-        <path d="M-20-44h40v36L0 20-20-8z" fill="#B9764F"/><use href="#gola" class="camisa-aperam"/>
+      <!-- Atendente 1, terceirizada: cuida da impressora -->
+      <g class="pessoa p1"><g transform="translate(104 206) scale(.88)">
+        <path d="M0-160C-46-160-66-128-64-92-63-66-76-52-74-26-72-8-82 6-74 24-66 40-44 38-32 30H32C44 38 66 40 74 24 82 6 72-8 74-26 76-52 63-66 64-92 66-128 46-160 0-160z" fill="#2B1610"/>
+        <path d="M-114 97-82 105-84 180H-118z" fill="#B87E56"/><use href="#camiseta"/>
+        <path d="M-20-46H20V-17L28-13C24 16-24 16-28-13L-20-17z" fill="#95623F"/><use href="#gola"/>
+        <path d="M-42-76C-60-56-48-34-60-12-72 8-66 28-54 40-40 36-34 20-37 4-40-12-30-30-38-52z" fill="#2B1610"/>
         <g class="cabeca">
-          <path d="M-42-82c0-34 16-54 42-54s42 20 42 54c0 32-18 56-42 56s-42-24-42-56z" fill="#D79A6E"/><path d="M-44-70c-8-48 14-74 46-74s50 26 42 74c-3-18-8-28-16-36-18 6-42 4-54-5-9 9-15 21-18 41z" fill="#1C0E1C"/>
-          <g class="olhos"><ellipse cx="-11" cy="-74" rx="4" ry="5" fill="#1C0E1C"/><ellipse cx="19" cy="-74" rx="4" ry="5" fill="#1C0E1C"/></g>
-          <path d="M-19-86q8-5 16-1M12-87q8-4 15 1" stroke="#1C0E1C" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M5-71q4 8-2 10" stroke="#B9764F" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M-9-53q13 12 26 0z" fill="#fff" stroke="#8A3328" stroke-width="2.500" stroke-linejoin="round"/>
-          <path d="M-48-80a48 58 0 0 1 96 0" stroke="#E05206" stroke-width="7" fill="none"/><rect x="-57" y="-88" width="19" height="34" rx="9.500" fill="#E05206"/><rect x="41" y="-87" width="13" height="31" rx="6.500" fill="#B24105"/><path d="M-48-56c2 18 12 24 26 21" stroke="#FFF6F0" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="-19" cy="-36" rx="7" ry="4.500" fill="#FFF6F0"/>
+          <path d="M-42-88C-42-124-24-142 0-142S42-124 42-88C42-54 24-26 0-26S-42-54-42-88z" fill="#B87E56"/>
+          <path d="M-46-68C-54-112-46-157 0-157S54-112 46-68C44-98 34-114 14-122-2-128-10-134-14-141-18-124-38-112-46-68z" fill="#2B1610"/>
+          <circle cx="-17" cy="-80" r="7.4" fill="#fff"/><circle cx="17" cy="-80" r="7.4" fill="#fff"/><g class="pupilas"><circle cx="-17" cy="-79.5" r="5.2" fill="#26130D"/><circle cx="-15.2" cy="-81.6" r="1.700" fill="#fff"/><circle cx="17" cy="-79.5" r="5.2" fill="#26130D"/><circle cx="18.8" cy="-81.6" r="1.700" fill="#fff"/></g><path d="M-26-83q9-9 17.500-1.500M26-83q-9-9-17.500-1.500" stroke="#2B1610" stroke-width="2.800" fill="none" stroke-linecap="round"/><g class="palpebras"><circle cx="-17" cy="-80" r="8.4" fill="#B87E56"/><circle cx="17" cy="-80" r="8.4" fill="#B87E56"/><path d="M-24 -80q7 5 14 0M10 -80q7 5 14 0" stroke="#2B1610" stroke-width="2.600" fill="none" stroke-linecap="round"/></g>
+          <path d="M-28-94q10-7 20-1M8-95q10-6 20 1" stroke="#2B1610" stroke-width="3.400" fill="none" stroke-linecap="round"/><path d="M2-74q5 9-2 12" stroke="#95623F" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M-14-50q14 13 28 0z" fill="#fff" stroke="#8C3A30" stroke-width="2.800" stroke-linejoin="round"/>
+          <use href="#fone" transform="scale(.96 1)"/>
         </g>
       </g></g>
 
-      <!-- Atendente 3, camisa azul: entrega -->
-      <g class="pessoa p3"><g transform="translate(533 200) scale(.9)">
-        <path d="M-114 97-82 105-84 180H-118z" fill="#8F5B3E"/><path d="M98 98 104 118" stroke="#8F5B3E" stroke-width="29" stroke-linecap="round"/>
-        <g class="azul"><use href="#camisa"/></g><path d="M-20-44h40v36L0 20-20-8z" fill="#75462D"/><use href="#gola" class="azul"/>
-        <g class="cabeca" transform="translate(-105 -202)">
-          <path d="M65 118c0-34 16-54 40-54s40 20 40 54c0 34-17 58-40 58s-40-24-40-58z" fill="#8F5B3E"/><path d="M63 112c-5-40 14-62 42-62s47 22 42 62c-3-12-6-19-11-24-12 6-49 6-62 0-5 5-8 12-11 24zM65 124c1 36 16 56 40 56s39-20 40-56c-5 13-11 18-19 18-9-5-33-5-42 0-8 0-14-5-19-18z" fill="#1C0E1C"/>
-          <g class="olhos"><ellipse cx="90" cy="121" rx="4" ry="5" fill="#1C0E1C"/><ellipse cx="120" cy="121" rx="4" ry="5" fill="#1C0E1C"/></g>
-          <path d="M82 107q8-5 15-1M113 106q8-4 15 1" stroke="#1C0E1C" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M106 125q4 8-2 10" stroke="#6A3F28" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M95 151q10 9 20 0z" fill="#fff" stroke="#E3AE94" stroke-width="2.500" stroke-linejoin="round"/>
+      <!-- Atendente 2, da Aperam: valida no leitor -->
+      <g class="pessoa p2"><g transform="translate(400 200) scale(.9)">
+        <path d="M98 98 104 118" stroke="#EDBE9C" stroke-width="29" stroke-linecap="round"/>
+        <g class="camisa-aperam">
+          <path class="c1" d="M-58 11C-86 18-104 38-110 64L-118 98-78 108-68 62zM58 11C86 18 104 38 110 64L118 98 78 108 68 62z"/><path class="c1" d="M-26-2C-40 4-52 8-62 12-72 30-76 60-76 100L-78 180H78L76 100C76 60 72 30 62 12 52 8 40 4 26-2Q0 12-26-2z"/><path class="c2" d="M-116.500 92-79 102M116.500 92 79 102M0 24V180"/>
+          <path class="c4" d="M-61 79h42v40h-42zM19 79h42v40H19z"/><path class="c2" d="M-62 60h44v18h-44zM18 60h44v18H18z"/><path d="M-63 78.500h46M17 78.500h46" stroke="#CD202C" stroke-width="4.500"/><path class="c3" d="M-40 66.400a2.600 2.600 0 1 0 .1 0M40 66.400a2.600 2.600 0 1 0 .1 0M0 47.400a2.800 2.800 0 1 0 .1 0M0 82.400a2.800 2.800 0 1 0 .1 0M0 117.400a2.800 2.800 0 1 0 .1 0"/>
+        </g>
+        <rect x="17" y="37" width="46" height="18" rx="1.500" fill="#fff"/><image href="marcas/aperam.webp" x="21" y="40.500" width="38" height="11"/>
+        <path d="M-20-44h40v36L0 20-20-8z" fill="#D39E7A"/><path class="camisa-aperam c4" d="M-22-10 0 20-18 38-40 4zM22-10 0 20 18 38 40 4z"/>
+        <g class="cabeca">
+          <ellipse cx="-47" cy="-80" rx="7" ry="11" fill="#DFA883"/><ellipse cx="47" cy="-80" rx="7" ry="11" fill="#DFA883"/>
+          <path d="M-47-92C-47-128-32-146 0-146S47-128 47-92C49-50 32-23 0-23S-49-50-47-92z" fill="#EDBE9C"/>
+          <path d="M-51-80C-53-104-52-130-34-146-18-158 18-158 34-146 52-130 53-104 51-80H45C46-98 41-114 32-122 12-116-12-116-32-122-41-114-46-98-45-80z" fill="#211A15"/>
+          <use href="#fone" transform="scale(1.030 1)"/><path d="M-33-121C-43-126-45-139-35-144-37-155-24-163-15-156-11-168 9-169 13-157 22-164 36-156 34-145 45-140 43-126 33-121 13-115-13-115-33-121z" fill="#211A15"/><path d="M-30-143q5-7 12-3M-8-153q7-6 14 0M17-146q8-4 12 3" stroke="#51463C" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="-17.5" cy="-81" r="8" fill="#fff"/><circle cx="17.5" cy="-81" r="8" fill="#fff"/><g class="pupilas"><circle cx="-17.5" cy="-80.5" r="5.8" fill="#1C1512"/><circle cx="-15.7" cy="-82.6" r="1.700" fill="#fff"/><circle cx="17.5" cy="-80.5" r="5.8" fill="#1C1512"/><circle cx="19.3" cy="-82.6" r="1.700" fill="#fff"/></g><g class="palpebras"><circle cx="-17.5" cy="-81" r="9" fill="#EDBE9C"/><circle cx="17.5" cy="-81" r="9" fill="#EDBE9C"/><path d="M-25.1 -81q7.6 5 15.2 0M9.9 -81q7.6 5 15.2 0" stroke="#211A15" stroke-width="2.600" fill="none" stroke-linecap="round"/></g>
+          <path d="M-29-98q11-8 21-1M8-99q10-7 21 1" stroke="#211A15" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M3-74q6 9-2 12" stroke="#CB9470" stroke-width="2.800" fill="none" stroke-linecap="round"/><path d="M-16-49q16 13 32 0" stroke="#5B2C1C" stroke-width="3.200" fill="none" stroke-linecap="round"/>
+        </g>
+      </g></g>
+
+      <!-- Atendente 3, terceirizado: entrega -->
+      <g class="pessoa p3"><g transform="translate(602 200) scale(.9)">
+        <path d="M98 98 104 118" stroke="#F0C6A6" stroke-width="29" stroke-linecap="round"/><use href="#camiseta"/>
+        <path d="M-20-46H20V-17L28-13C24 16-24 16-28-13L-20-17z" fill="#D7A17E"/><use href="#gola"/>
+        <g class="cabeca">
+          <ellipse cx="-44" cy="-80" rx="7" ry="11" fill="#DDA986"/><ellipse cx="44" cy="-80" rx="7" ry="11" fill="#DDA986"/>
+          <path d="M-43-90C-43-126-28-144 0-144S43-126 43-90C43-50 26-25 0-25S-43-50-43-90z" fill="#F0C6A6"/>
+          <path d="M-44-74C-42-42-26-22 0-22S42-42 44-74C40-58 33-48 24-46 20-58 10-60 0-58-10-60-20-58-24-46-33-48-40-58-44-74z" fill="#7C4C2B"/>
+          <path d="M-46-86C-54-128-34-156 2-158 34-159 54-130 46-86 43-104 39-114 32-122 12-116-12-120-26-132-28-120-42-112-46-86z" fill="#7C4C2B"/>
+          <circle cx="-17" cy="-82" r="7.4" fill="#fff"/><circle cx="17" cy="-82" r="7.4" fill="#fff"/><g class="pupilas"><circle cx="-17" cy="-81.5" r="5.2" fill="#33200F"/><circle cx="-15.2" cy="-83.6" r="1.700" fill="#fff"/><circle cx="17" cy="-81.5" r="5.2" fill="#33200F"/><circle cx="18.8" cy="-83.6" r="1.700" fill="#fff"/></g><g class="palpebras"><circle cx="-17" cy="-82" r="8.4" fill="#F0C6A6"/><circle cx="17" cy="-82" r="8.4" fill="#F0C6A6"/><path d="M-24 -82q7 5 14 0M10 -82q7 5 14 0" stroke="#5E3820" stroke-width="2.600" fill="none" stroke-linecap="round"/></g>
+          <path d="M-28-97q10-7 20-1M8-98q10-6 20 1" stroke="#5E3820" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M2-76q5 9-2 12" stroke="#CE9874" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M-14-50q14 13 28 0z" fill="#fff" stroke="#F0C6A6" stroke-width="2.600" stroke-linejoin="round"/>
+          <use href="#fone" transform="scale(.98 1)"/>
         </g>
       </g></g>
 
       <!-- O crachá novo sobe de trás da impressora, na mão da atendente -->
-      <g class="mao m1"><path d="M79 352 75 248h20l12 104z" fill="#A9704D"/><path d="M74 254c-5-12-9-22-6-34 3-10 30-12 36-1 5 10-2 23-8 35z" fill="#A9704D"/><use href="#cracha" x="80" y="196"/><path d="M95 238 88 214" stroke="#BC8460" stroke-width="11.500" stroke-linecap="round"/></g>
+      <g class="mao m1"><path d="M194 352 219 250h22l-13 102z" fill="#B87E56"/><path d="M219 256c-6-13-10-25-7-37 5-11 30-9 36 1 3 13-1 25-7 36z" fill="#B87E56"/><use href="#cracha" x="237" y="196"/><path d="M219 239 226 214" stroke="#CB946C" stroke-width="11.500" stroke-linecap="round"/></g>
 
       <!-- Balcão de inox -->
       <path d="M-2000 322h5000v38h-5000z" fill="url(#inox)"/><path d="M-2000 360h5000v8h-5000z" fill="#A5A19A"/><path d="M-2000 368h5000v900h-5000z" fill="url(#balcao)"/><path d="M-2000 368h5000v9h-5000z" fill="#0F0414" fill-opacity=".35"/>
-      <text class="juntos" x="392" y="426" text-anchor="middle">Juntos somos <tspan class="soma">+</tspan></text>
+      <text class="juntos" x="410" y="426" text-anchor="middle">Juntos somos <tspan class="soma">+</tspan></text>
+
+      <use href="#monitor" x="40" y="338"/><use href="#monitor" x="508" y="338"/>
+
+      <!-- Leitor de mesa: a luz fica verde quando o crachá encosta -->
+      <g transform="translate(53 0)">
+        <path d="M326 329h132l-9 23H312z" fill="#34323A" stroke="#34323A" stroke-width="7" stroke-linejoin="round"/><path d="M311 355h139v2.500H311z" fill="#0F0E12" stroke="#0F0E12" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M352 334h34l-3 13h-35z" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.500" stroke-linejoin="round"/>
+        <path class="ondas" d="M413 336q5 5-1 11M422 333.500q8 7.500-1.500 16M431 331.500q11 9.500-2.500 20" stroke="#fff" stroke-width="2.800" fill="none" stroke-linecap="round"/>
+        <circle cx="449" cy="333" r="4.500" fill="#CD202C"/><circle class="aceso" cx="449" cy="333" r="4.500" fill="#69BE28"/>
+      </g>
+      <g class="mao m2">
+        <path d="M306.300 313.400 365 325" stroke="#EDBE9C" stroke-width="26" stroke-linecap="round"/><path d="M357 312c14-6 28-4 34 4 5 8 4 18-4 23-10 5-24 3-32-3z" fill="#EDBE9C"/>
+        <use href="#cracha" transform="translate(422 321) rotate(5)"/><path d="M374 317 392 315" stroke="#F6D2B8" stroke-width="11" stroke-linecap="round"/><path d="M377 328h8M376 334h8" stroke="#CB9470" stroke-width="2" stroke-linecap="round"/>
+        <g class="valido"><circle cx="455" cy="300" r="13.500" fill="#fff"/><circle cx="455" cy="300" r="11" fill="#69BE28"/><path d="M449.500 300.500l4 4 7.500-8.500" stroke="#fff" stroke-width="3.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g>
+      <use href="#monitor" x="300" y="338"/>
 
       <!-- Impressora de crachá -->
-      <g transform="translate(6 352)">
+      <g transform="translate(116 352) scale(.88)">
         <ellipse cx="90" cy="2" rx="92" ry="6" fill="#616365" fill-opacity=".45"/>
         <path d="M2-62V-92c0-8 10-13 28-13 16 0 24 4 26 12v31z" fill="url(#caixa)"/><path d="M4-92c4-8 14-11 26-11 15 0 22 4 24 10-16-5-36-5-50 1z" fill="#6A6870"/>
         <path d="M2-63h42v5H2z" fill="#0F0E12"/><path d="M2-59h42V-1H6a4 4 0 0 1-4-4z" fill="#2C2A31"/><path d="M17-59h16l-3 5H20z" fill="#111015"/><path d="M29-48v38M33-48v38" stroke="#1C1B20" stroke-width="1.500"/>
@@ -111,41 +146,25 @@
         <path d="M112-75h7a2 2 0 0 1 2 2v2.500a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V-73a2 2 0 0 1 2-2zM127-75h7a2 2 0 0 1 2 2v2.500a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V-73a2 2 0 0 1 2-2z" class="luzes" fill="#5DB4FF"/><rect x="53" y="-75" width="17" height="7" rx="1" fill="#A9ABAD"/>
       </g>
 
-      <!-- Leitor de mesa: a luz fica verde quando o crachá encosta -->
-      <path d="M460 338c22-1 24-10 42-11" stroke="#25232A" stroke-width="4.500" fill="none" stroke-linecap="round"/>
-      <path d="M326 329h132l-9 23H312z" fill="#34323A" stroke="#34323A" stroke-width="7" stroke-linejoin="round"/><path d="M311 355h139v2.500H311z" fill="#0F0E12" stroke="#0F0E12" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M352 334h34l-3 13h-35z" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.500" stroke-linejoin="round"/>
-      <path class="ondas" d="M413 336q5 5-1 11M422 333.500q8 7.500-1.500 16M431 331.500q11 9.500-2.500 20" stroke="#fff" stroke-width="2.800" fill="none" stroke-linecap="round"/>
-      <circle cx="449" cy="333" r="4.500" fill="#CD202C"/><circle class="aceso" cx="449" cy="333" r="4.500" fill="#69BE28"/>
-
-      <g class="mao m2">
-        <path d="M253.300 313.400 312 325" stroke="#D79A6E" stroke-width="26" stroke-linecap="round"/><path d="M304 312c14-6 28-4 34 4 5 8 4 18-4 23-10 5-24 3-32-3z" fill="#D79A6E"/>
-        <use href="#cracha" transform="translate(369 321) rotate(5)"/><path d="M321 317 339 315" stroke="#E6B38C" stroke-width="11" stroke-linecap="round"/><path d="M324 328h8M323 334h8" stroke="#B9764F" stroke-width="2" stroke-linecap="round"/>
-        <g class="valido"><circle cx="402" cy="300" r="13.500" fill="#fff"/><circle cx="402" cy="300" r="11" fill="#69BE28"/><path d="M396.500 300.500l4 4 7.500-8.500" stroke="#fff" stroke-width="3.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-      </g>
       <g class="mao m3">
-        <path d="M626.600 306.200 668 304" stroke="#8F5B3E" stroke-width="26" stroke-linecap="round"/><path d="M660 292c14-6 28-5 34 3 5 8 4 18-4 23-10 5-22 4-30-1z" fill="#8F5B3E"/>
-        <use href="#cracha" x="725" y="297"/><path d="M677 297 695 294" stroke="#A66F4E" stroke-width="11" stroke-linecap="round"/><path d="M680 307h8M679 313h8" stroke="#75462D" stroke-width="2" stroke-linecap="round"/>
+        <path d="M695.600 306.200 737 304" stroke="#F0C6A6" stroke-width="26" stroke-linecap="round"/><path d="M729 292c14-6 28-5 34 3 5 8 4 18-4 23-10 5-22 4-30-1z" fill="#F0C6A6"/>
+        <use href="#cracha" x="794" y="297"/><path d="M746 297 764 294" stroke="#F8DAC4" stroke-width="11" stroke-linecap="round"/><path d="M749 307h8M748 313h8" stroke="#CE9874" stroke-width="2" stroke-linecap="round"/>
       </g>
 
-      <!-- Quem é atendido: a pessoa da Aperam, de capacete azul, e o terceiro, de colete laranja -->
-      <g class="visita v2"><g transform="translate(1035 226) scale(.95)">
-        <path d="M76 118 104 114 106 1200H78z" fill="#C98A60"/>
-        <g class="camisa-aperam"><path class="c1" d="M-30 2C-60 10-84 22-92 52-100 100-98 200-96 400V1200H88V400C90 200 92 100 84 50 78 24 56 10 26 2z"/><path class="c1" d="M40 7C80 14 99 42 103 74L111 122 68 130 62 70z"/><path class="c2" d="M67 127 61 70M110 117 68 125M-14 24-18 400V1200"/>
-          <path class="c3" d="M-23 55.200a2.800 2.800 0 1 0 .1 0M-24 97.200a2.800 2.800 0 1 0 .1 0M-25 139.200a2.800 2.800 0 1 0 .1 0"/><path class="c2" d="M-74 88v44h36V88M8 88v46h50V88M-76 70h40M6 70h54"/><path d="M-76 87h40M6 87h54" stroke="#E05206" stroke-width="5"/></g>
-        <rect x="12" y="43" width="48" height="19" rx="1.500" fill="#fff"/><image href="marcas/aperam.webp" x="16.500" y="46.600" width="39" height="11.400"/>
-        <path d="M18 92v14" stroke="#ECC200" stroke-width="4"/><circle cx="18" cy="92" r="6" fill="#ECC200"/><circle cx="18" cy="92" r="2.500" fill="#6B1F7C"/><use href="#cracha" transform="translate(20 124) scale(.82)"/>
-        <path d="M-34-44h50v38L-14 24-34-4z" fill="#A96E48"/><path class="camisa-aperam c4" d="M-34-8-14 24-30 42-52 8zM18-10-14 24 8 46 38 6z"/>
+      <!-- Quem espera, de costas para o site e de frente para a recepção: a pessoa da Aperam, de capacete azul, e o terceiro, de colete laranja -->
+      <g class="visita v2"><g transform="translate(1081 226) scale(.95)">
+        <path d="M-104 112-76 118-78 1200H-106zM76 118 104 112 106 1200H78z" fill="#EDBE9C"/>
+        <g class="camisa-aperam"><path class="c1" d="M-46 8C-80 14-99 42-103 74L-111 120-70 129-62 70zM46 8C80 14 99 42 103 74L111 120 70 129 62 70z"/><path class="c1" d="M-26-4C-40 4-52 8-60 14-76 24-80 50-82 100-84 160-86 240-86 400V1200H86V400C86 240 84 160 82 100 80 50 76 24 60 14 52 8 40 4 26-4z"/><path class="c2" d="M-110 114-71 123M110 114 71 123M-71 40Q0 54 71 40M-7 47.500V1200M7 47.500V1200"/></g>
+        <path d="M-26-66h52v62q-26 14-52 0z" fill="#DFAA86"/><path class="camisa-aperam c4" d="M-31-13Q0 7 31-13L37 6Q0 28-37 6z"/>
         <g class="cabeca">
-          <path d="M-49-104C-52-70-44-30-15-29 14-29 34-52 36-86V-106H-49z" fill="#C98A60"/><path d="M26-108H46C50-86 48-70 42-58L32-66C34-80 30-92 26-96z" fill="#3B2318"/><ellipse cx="35" cy="-78" rx="8" ry="12" fill="#C98A60"/><path d="M33-82q5 4 1 10" stroke="#A96E48" stroke-width="2.400" fill="none" stroke-linecap="round"/>
-          <g class="olhos"><ellipse cx="-33" cy="-77" rx="3.800" ry="5" fill="#1C0E1C"/><ellipse cx="-3" cy="-77" rx="4" ry="5" fill="#1C0E1C"/></g>
-          <path d="M-42-88q7-4 14-1M-11-89q8-4 16 1" stroke="#3B2318" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-21-77q-9 13-1 15" stroke="#A96E48" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M-33-53q14 13 27 0z" fill="#fff" stroke="#7A2E22" stroke-width="2.500" stroke-linejoin="round"/>
-          <path d="M-57-102C-61-148-38-172 0-172S61-148 57-102z" fill="#0073CF"/><path d="M24-168C46-158 60-136 57-102H37C38-134 34-156 24-168z" fill="#005BA6"/>
-          <path d="M-42-104C-44-144-26-176-2-179q12-1 18 5C-6-168-20-142-20-104z" fill="#3C97E2"/><path d="M-42-104C-44-144-26-176-2-179" stroke="#005BA6" stroke-width="2.400" fill="none"/><path d="M-20-104C-20-142-6-168 16-174" stroke="#005BA6" stroke-width="2.400" fill="none"/>
-          <path d="M-71-93C-68-106-42-112 0-112S66-109 66-101-2-102-20-100-48-96-62-89C-68-86-72-89-71-93z" fill="#1F83D9"/>
+          <ellipse cx="-46" cy="-78" rx="7" ry="12" fill="#DFA883"/><ellipse cx="46" cy="-78" rx="7" ry="12" fill="#DFA883"/>
+          <path d="M-46-104H46C47-78 41-56 27-46 10-39-10-39-27-46-41-56-47-78-46-104z" fill="#3B2318"/>
+          <path d="M-58-100C-60-146-38-172 0-172S60-146 58-100z" fill="#0073CF"/><path d="M26-168C48-157 60-134 58-100H40C41-132 38-154 26-168z" fill="#005BA6"/>
+          <path d="M-13-171q13-5 26 0C17-150 18-124 18-100H-18C-18-124-17-150-13-171z" fill="#3C97E2"/><path d="M-13-171C-17-150-18-124-18-100M13-171C17-150 18-124 18-100" stroke="#005BA6" stroke-width="2.400" fill="none"/>
+          <rect x="-64" y="-106" width="128" height="13" rx="6.500" fill="#1F83D9"/>
         </g>
       </g></g>
-      <g class="visita v1"><g transform="translate(342 4) scale(.74)">
+      <g class="visita v1"><g transform="translate(411 4) scale(.74)">
         <path d="M566 1200V470c0-122 18-174 86-204l36-22h56l36 22c68 30 86 82 86 204v730z" fill="#33113B"/><path d="M566 1200V470c0-122 18-174 86-204l12-7-4 12c-58 28-78 82-80 199v730z" fill="#F07B3A"/>
         <path d="M624 1200V470c0-112 8-166 34-207l30-19q28 20 56 0l30 19c26 41 34 95 34 207v730z" fill="#E05206"/>
         <path d="M650 276c-10 42-14 102-14 194v730h22V470c0-92 4-152 16-206zM782 276c10 42 14 102 14 194v730h-22V470c0-92-4-152-16-206z" fill="#FFF6F0"/><path d="M626 386h180l1 22H625z" fill="#FFF6F0"/>

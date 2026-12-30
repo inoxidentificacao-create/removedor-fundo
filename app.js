@@ -3,7 +3,7 @@
 import { ativar, chamar, entrar, sair, temSessao } from './banco.js';
 import { $, campo, criar, formulario, ligarPausa, mostrar } from './tela.js';
 
-const VERSAO = '2.2.0', EU = 'identifica.eu', PASSE = 'identifica.passe', HORA = 36e5;
+const VERSAO = '2.2.1', EU = 'identifica.eu', PASSE = 'identifica.passe', HORA = 36e5;
 
 // Uma linha por área. `para` diz quais papéis veem. Sem `ir`, a área ainda não existe e aparece em "Em breve".
 // `desenho` é o nome do template (área pronta) ou do símbolo (em breve) no fim de index.html.
