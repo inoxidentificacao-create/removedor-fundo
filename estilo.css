@@ -4,11 +4,13 @@
 @font-face { font-family: Plex; font-weight: 500; font-display: swap; src: url(terceiros/plex/ibm-plex-sans-500.woff2) format('woff2'); }
 @font-face { font-family: Plex; font-weight: 600; font-display: swap; src: url(terceiros/plex/ibm-plex-sans-600.woff2) format('woff2'); }
 
-/* O roxo e o laranja são os do logo oficial da Aperam. O degradê entre os dois é o do aço quente esfriando. */
+/* Cores oficiais da Aperam: roxo #6B1F7C, laranja #E05206, lilás #D28AC8, cinza quente #C7C2B9 e cinza frio #616365. O resto sai delas:
+   --meio é o meio do caminho do roxo ao laranja, --escuro e --tinta são o roxo escurecido e --linha e --claro, o cinza quente clareado.
+   Os estados também são oficiais (verde #69BE28, amarelo #ECC200 e vermelho #CD202C); os dois primeiros escurecidos, para dar leitura no branco. */
 :root {
-  --roxo: #733081; --laranja: #E15526; --meio: #AE3670; --noite: #2B1034; --brasa: #FF8A3D;
-  --tinta: #25132B; --apoio: #64586A; --linha: #E3DCE7; --claro: #F7F5F9;
-  --pronta: #2F7D5B; --revisar: #B7791F; --outra: #B3261E;
+  --roxo: #6B1F7C; --laranja: #E05206; --lilas: #D28AC8; --cinza: #C7C2B9; --meio: #B02A62; --escuro: #43144E;
+  --tinta: #260B2D; --apoio: #616365; --linha: #E3E1DC; --claro: #F7F6F5;
+  --pronta: #3A7C00; --revisar: #896300; --outra: #CD202C;
   --fita: linear-gradient(90deg, var(--roxo), var(--meio) 48%, var(--laranja));
   --margem: max(24px, calc((100vw - 1100px) / 2)); --suave: 200ms ease-out; --chegar: cubic-bezier(.2, .8, .2, 1);
 }
@@ -30,13 +32,13 @@ button:disabled { opacity: .45; cursor: default; }
 :focus-visible { outline: 2px solid var(--roxo); outline-offset: 3px; }
 /* O principal é uma chapa de aço quente: ao passar o mouse, o laranja avança. Trabalhando, uma faísca corre na base. */
 .principal { position: relative; isolation: isolate; overflow: hidden; padding: 0 22px; background: var(--roxo); color: #fff; font-weight: 500; }
-.principal::before { content: ''; position: absolute; inset: 0 -60% 0 0; z-index: -1; background: linear-gradient(90deg, var(--roxo), var(--meio) 46%, #C8443F 74%, var(--laranja)); transition: transform 380ms var(--chegar); }
+.principal::before { content: ''; position: absolute; inset: 0 -60% 0 0; z-index: -1; background: linear-gradient(90deg, var(--roxo), var(--meio) 46%, #D03E3F 74%, var(--laranja)); transition: transform 380ms var(--chegar); }
 .principal:hover:not(:disabled)::before, .principal:focus-visible::before { transform: translateX(-22%); }
-.principal::after { content: ''; position: absolute; inset: auto 0 0; z-index: -1; height: 3px; opacity: 0; background: linear-gradient(90deg, transparent, #FFD2B3, transparent); }
+.principal::after { content: ''; position: absolute; inset: auto 0 0; z-index: -1; height: 3px; opacity: 0; background: linear-gradient(90deg, transparent, #FFDCC7, transparent); }
 .principal[aria-busy=true] { opacity: 1; }
 .principal[aria-busy=true]::after { opacity: 1; animation: correr 1s ease-in-out infinite; }
 @keyframes correr { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-.contorno { padding: 0 18px; border: 1px solid #CABFD0; font-weight: 500; }
+.contorno { padding: 0 18px; border: 1px solid var(--cinza); font-weight: 500; }
 .contorno:hover:not(:disabled) { border-color: var(--roxo); color: var(--roxo); background: var(--claro); }
 /* Nos de texto, a linha cresce da esquerda para a direita. */
 .texto { padding: 0; color: var(--apoio); }
@@ -44,29 +46,29 @@ button:disabled { opacity: .45; cursor: default; }
 .texto:hover:not(:disabled), .topo nav a:hover { color: var(--tinta); background-size: 100% 1px; }
 a.principal { display: inline-grid; place-items: center; min-height: 40px; border-radius: 10px; text-decoration: none; transition: scale 120ms ease-out; }
 .perigo { padding: 0 22px; background: var(--outra); color: #fff; font-weight: 500; }
-.perigo:hover:not(:disabled) { background: #8F1C15; }
+.perigo:hover:not(:disabled) { background: #A31923; }
 
 /* ---------- topo, logos e rodapé ---------- */
-.topo { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 76px; padding-inline: var(--margem); }
-.topo nav { display: flex; align-items: center; gap: 24px; min-width: 0; }
+/* Os logos são os arquivos oficiais, sempre sobre branco: o da GSPA no canto esquerdo, com o nome da gerência, e o da Aperam no direito. */
+.topo { --alto: 60px; --canto: clamp(16px, 2.4vw, 40px); position: relative; display: flex; align-items: center; gap: 20px; min-height: calc(var(--alto) + 24px); padding-inline: var(--canto); }
+.gspa { display: flex; align-items: center; gap: 12px; flex: none; font-weight: 500; line-height: 1.25; white-space: nowrap; }
+.gspa img { display: block; width: auto; height: var(--alto); }
+/* a perna do "p" puxa o centro do logo da Aperam para baixo: ele desce um pouco para alinhar pelas letras */
+.aperam { display: block; flex: none; width: auto; height: calc(var(--alto) * .62); translate: 0 12%; }
+.topo nav { display: flex; align-items: center; gap: 24px; min-width: 0; margin-left: auto; padding-right: 20px; border-right: 1px solid var(--linha); }
 .topo nav a { color: var(--apoio); line-height: 40px; text-decoration: none; }
+.topo nav[hidden] + .aperam { margin-left: auto; }
 .topo #quem { color: var(--apoio); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .marca { color: var(--roxo); font-size: 19px; text-decoration: none; }
 .marca b { color: var(--laranja); }
-.trilha { display: flex; align-items: center; gap: 18px; min-width: 0; }
-.trilha > * + * { padding-left: 18px; border-left: 1px solid var(--linha); line-height: 54px; }
-.trilha span { color: var(--apoio); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* Os logos são os arquivos oficiais, sempre sobre branco. O da Aperam desce um pouco: a perna do "p" puxa o centro dele para baixo. */
-.marcas { --alto: 54px; display: flex; align-items: center; gap: calc(var(--alto) * .34); flex: none; }
-.marcas img { display: block; width: auto; height: var(--alto); }
-.marcas img:first-child { height: calc(var(--alto) * .62); translate: 0 18%; }
-.marcas img + img { box-sizing: content-box; padding-left: calc(var(--alto) * .34); border-left: 1px solid var(--linha); }
+.marca, .lugar { padding-left: 20px; border-left: 1px solid var(--linha); line-height: 40px; }
+.lugar { color: var(--apoio); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pe { display: flex; padding: 24px var(--margem); }
 @keyframes esticar { from { transform: scaleX(0); } }
 
 /* ---------- janelas ---------- */
-dialog { margin: auto; padding: 0; border: 0; border-radius: 16px; color: inherit; background: #fff; max-width: none; max-height: calc(100dvh - 32px); box-shadow: 0 16px 56px rgb(36 13 44 / .28); }
-dialog::backdrop { background: rgb(36 13 44 / .55); overflow: auto; }
+dialog { margin: auto; padding: 0; border: 0; border-radius: 16px; color: inherit; background: #fff; max-width: none; max-height: calc(100dvh - 32px); box-shadow: 0 16px 56px rgb(38 11 45 / .28); }
+dialog::backdrop { background: rgb(38 11 45 / .55); overflow: auto; }
 /* Rolar com a janela aberta não mexe na página atrás. A barra de rolagem continua no lugar, então nada pula. */
 dialog, dialog::backdrop { overscroll-behavior: contain; }
 dialog[open] { animation: abrir 240ms var(--chegar); }
@@ -86,25 +88,25 @@ dialog[open]::backdrop { animation: surgir 200ms ease-out; }
 .formulario { display: grid; gap: 20px; justify-items: start; }
 .campo { position: relative; display: grid; gap: 6px; width: 100%; min-width: 0; }
 .campo label { font-weight: 500; }
-.campo input { width: 100%; height: 50px; padding: 0 14px; border: 1px solid #8C7F93; border-radius: 10px; font: inherit; color: inherit; background: var(--fita) 0 100% / 0 3px no-repeat #fff; transition: border-color var(--suave), background-size 320ms var(--chegar); }
+.campo input { width: 100%; height: 50px; padding: 0 14px; border: 1px solid #7F8184; border-radius: 10px; font: inherit; color: inherit; background: var(--fita) 0 100% / 0 3px no-repeat #fff; transition: border-color var(--suave), background-size 320ms var(--chegar); }
 .campo input:hover { border-color: var(--roxo); }
 .campo input:focus { outline: 2px solid var(--roxo); outline-offset: -1px; border-color: transparent; background-size: 100% 3px; }
 .campo input::-ms-reveal { display: none; }
 .campo input:has(+ button) { padding-right: 104px; }
 .campo button { position: absolute; right: 14px; bottom: 5px; }
 .formulario .principal { min-height: 50px; padding-inline: 30px; }
-.erro { padding: 10px 14px; border-radius: 10px; background: #FCEDEB; color: #97190F; animation: abrir 240ms var(--chegar); }
+.erro { padding: 10px 14px; border-radius: 10px; background: #FBEBEC; color: #A31923; animation: abrir 240ms var(--chegar); }
 .erro:empty { display: none; }
 .recado { padding: 12px 16px; border-radius: 10px; background: var(--claro); }
 
 /* ---------- capa: degradê, nome e desenho ---------- */
-.capa { position: relative; overflow: hidden; color: #fff; background: radial-gradient(var(--luz), #F4803F 0, var(--laranja) 13%, #C03F62 33%, #8C3485 54%, #4F2060 78%, var(--noite) 100%); }
+.capa { position: relative; overflow: hidden; color: #fff; background: radial-gradient(var(--luz), #F07B3A 0, var(--laranja) 13%, var(--meio) 34%, var(--roxo) 60%, var(--escuro) 100%); }
 .lema { position: relative; z-index: 1; }
 .nome { width: fit-content; line-height: 1; letter-spacing: -.035em; }
 .palavras { list-style: none; display: flex; flex-wrap: wrap; width: fit-content; padding: 0; font-weight: 500; }
 .palavras li { display: flex; align-items: center; }
 /* O sinal de mais é desenhado, para girar um quarto de volta sem sair do lugar. */
-.mais { display: inline-block; flex: none; width: .62em; height: .62em; color: var(--brasa); background: linear-gradient(currentColor, currentColor) 50% / 100% .17em no-repeat, linear-gradient(currentColor, currentColor) 50% / .17em 100% no-repeat; animation: engrenar 7.2s var(--chegar) infinite; }
+.mais { display: inline-block; flex: none; width: .62em; height: .62em; color: var(--laranja); background: linear-gradient(currentColor, currentColor) 50% / 100% .17em no-repeat, linear-gradient(currentColor, currentColor) 50% / .17em 100% no-repeat; animation: engrenar 7.2s var(--chegar) infinite; }
 .nome .mais { margin-left: .1em; vertical-align: .05em; }
 .palavras .mais { margin-right: .3em; }
 .palavras li:nth-child(1) .mais { animation-delay: 200ms; } .palavras li:nth-child(2) .mais { animation-delay: 400ms; } .palavras li:nth-child(3) .mais { animation-delay: 600ms; }
@@ -116,51 +118,55 @@ dialog[open]::backdrop { animation: surgir 200ms ease-out; }
 .traco, .detalhe { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .traco { stroke: var(--traco); } .detalhe { stroke: var(--detalhe); } .cheio { fill: var(--detalhe); }
 
-/* A cena anda em passos de 3,6 s: a cada passo um pedido cruza o leitor. A volta completa, com os quatro, leva 14,4 s.
-   Todos começam 0,8 s adiantados: assim o primeiro quadro, que fica na tela de quem pausou, já mostra um pedido pronto.
-   steps() faz o movimento contínuo mudar 30 vezes por segundo, e não 60: a vista não percebe e o computador trabalha um terço. */
-.cena { position: absolute; bottom: 0; overflow: visible; }
-.pedido { transform: translateX(200px); animation: andar 14.4s steps(432) -.8s infinite; }
-.pedido:nth-child(2) { transform: translateX(350px); animation-delay: -4.4s; } .pedido:nth-child(3) { transform: translateX(500px); animation-delay: -8s; } .pedido:nth-child(4) { transform: translateX(650px); animation-delay: -11.6s; }
-.cena .antes { --traco: #FFE3D6; --detalhe: #FFE3D6; } .cena .antes rect { fill: #3E1749; stroke: #FFCDB5; stroke-width: 2; stroke-dasharray: 5 5; }
-.cena .depois { --traco: var(--roxo); --detalhe: var(--laranja); } .cena .depois rect { fill: #fff; }
-.brilho { animation: fluir 3.6s steps(108) -.8s infinite; }
-.cintas { transform-origin: 84px 248px; animation: rolar 15.7s steps(471) infinite; }
-.pronto { transform-origin: 540px 218px; animation: subir 3.6s ease-out -.8s infinite; }
-.feixe { animation: ler 3.6s linear -.8s infinite; }
-.olhar { animation: seguir 3.6s steps(18) -.8s infinite; }
-.olhos { transform-box: fill-box; transform-origin: 50% 50%; animation: piscar 3.6s linear -.8s infinite; }
-.cabeca { transform-origin: 300px 210px; animation: virar 3.6s steps(18) -.8s infinite; }
-.aceno { transform-origin: 716px 236px; animation: acenar 3.6s ease-in-out -.8s infinite; }
+/* A cena conta o atendimento em 9,6 s, um atendente de cada vez: imprimir (até 33%), validar no leitor (até 67%) e entregar.
+   O crachá anda sempre junto da mão, então nunca passa por cima de um braço. Parada, a cena mostra os três já prontos. */
+.cena { --volta: 9.6s; position: absolute; bottom: 0; overflow: visible; }
+.azul { --c1: #0073CF; --c2: #005A9F; --c3: #BFE0FB; --c4: #2B8EE0; } .camisa-aperam { --c1: #D6D3CE; --c2: #ABA69E; --c3: #7D7A75; --c4: #EAE8E4; }
+.c1 { fill: var(--c1); } .c2 { fill: none; stroke: var(--c2); stroke-width: 2.4; } .c3 { fill: var(--c3); } .c4 { fill: var(--c4); stroke: var(--c2); stroke-width: 1.6; stroke-linejoin: round; }
+.juntos { font: 600 38px Titulo, 'Segoe UI', system-ui, sans-serif; letter-spacing: -.02em; word-spacing: .06em; fill: #fff; } .soma { fill: var(--laranja); font-weight: 700; }
+.m1 { animation: imprimir var(--volta) infinite; }
+.luzes { animation: imprimindo var(--volta) infinite; }
+.m2 { transform-origin: 253px 313px; animation: validar var(--volta) infinite; }
+.aceso { animation: acender var(--volta) infinite; }
+.ondas { animation: ouvir var(--volta) infinite; }
+.valido { transform-origin: 402px 300px; animation: aprovar var(--volta) infinite; }
+.m3 { transform-origin: 627px 306px; animation: entregar var(--volta) infinite; }
+/* Cada um olha para o que está fazendo, pisca no seu tempo, e o terceiro agradece com a cabeça. */
+.olhos { transform-box: fill-box; transform-origin: 50% 50%; animation: piscar 4.8s linear infinite, var(--olhar, none) var(--volta) infinite; }
+.p1 .olhos { --olhar: olhar-impressora; } .p2 .olhos { --olhar: olhar-leitor; animation-delay: -1.7s, 0s; } .p3 .olhos { --olhar: olhar-visita; animation-delay: -3.1s, 0s; } .v2 .olhos { --olhar: olhar-cracha; animation-delay: -.8s, 0s; }
+.p2 .cabeca { transform-origin: 0 -20px; animation: inclinar var(--volta) infinite; }
+.v1 .cabeca { transform-origin: 716px 236px; animation: agradecer var(--volta) infinite; }
 @keyframes engrenar { 0%, 80% { transform: none; } 92%, 100% { transform: rotate(90deg); } }
-@keyframes andar { from { transform: translateX(30px); } to { transform: translateX(630px); } }
-@keyframes fluir { to { transform: translateX(150px); } }
-@keyframes rolar { to { transform: rotate(-360deg); } }
-@keyframes subir { 0%, 9% { opacity: 0; transform: translateY(18px) scale(.5); } 20% { opacity: 1; transform: none; } 32% { opacity: 1; } 52%, 100% { opacity: 0; transform: translateY(-30px); } }
-@keyframes ler { 0%, 10%, 68%, 100% { opacity: 1; } 18%, 60% { opacity: .35; } }
-@keyframes seguir { 0%, 6%, 100% { transform: translateX(-3.5px); } 84%, 93% { transform: translateX(5px); } }
-@keyframes piscar { 0%, 93%, 99.5%, 100% { transform: none; } 96% { transform: scaleY(.1); } }
-@keyframes acenar { 0%, 16%, 44%, 100% { transform: none; } 23%, 37% { transform: rotate(-2deg) translateY(3px); } 30% { transform: translateY(1px); } }
-@keyframes virar { 0%, 100% { transform: rotate(-1.2deg); } 84% { transform: rotate(1.6deg); } }
-/* Chegada, uma vez só: a bobina rola e estica a fita, a atendente sobe, a visita chega. */
-.bobina { animation: rolar-para-dentro 900ms var(--chegar) both; }
-.fita { transform-origin: 84px 0; animation: esticar 1s var(--chegar) both; }
-.atendente, .braco { animation: levantar 700ms var(--chegar) 100ms both; }
-.visitante { animation: entrar-em-cena 800ms var(--chegar) 150ms both; }
-.cena .antes, .cena .depois { animation: surgir 500ms ease-out 700ms both; }
-@keyframes rolar-para-dentro { from { transform: translateX(-280px); } }
-@keyframes levantar { from { transform: translateY(150px); } }
-@keyframes entrar-em-cena { from { transform: translateX(260px); } }
+@keyframes imprimir { 0%, 2% { transform: none; animation-timing-function: ease-in; } 6%, 19% { transform: translateY(130px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); } 26%, 100% { transform: none; } }
+@keyframes imprimindo { 0%, 6%, 9%, 12%, 15%, 18%, 100% { opacity: 1; } 7.5%, 10.5%, 13.5%, 16.5% { opacity: .25; } }
+@keyframes validar { 0%, 34% { transform: none; animation-timing-function: ease-out; } 39%, 45% { transform: rotate(-19deg); animation-timing-function: cubic-bezier(.5, 0, .6, 1); } 50%, 100% { transform: none; } }
+@keyframes acender { 0%, 35.5% { opacity: 1; } 35.6%, 50% { opacity: 0; } 50.1%, 100% { opacity: 1; } }
+@keyframes ouvir { 0%, 35% { opacity: 1; } 37%, 49.5% { opacity: .35; } 50.5%, 100% { opacity: 1; } }
+@keyframes aprovar { 0%, 34% { opacity: 1; transform: none; } 36%, 50.5% { opacity: 0; transform: scale(.4); animation-timing-function: cubic-bezier(.3, 1.6, .6, 1); } 54.5%, 100% { opacity: 1; transform: none; } }
+@keyframes entregar { 0%, 67% { transform: none; animation-timing-function: ease-in-out; } 73%, 78% { transform: rotate(-26deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); } 84%, 100% { transform: none; } }
+/* o calor que corre na fita, na abertura do removedor */
+.brilho { animation: fluir 3.6s steps(108) infinite; } @keyframes fluir { to { transform: translateX(150px); } }
+/* Chegada, uma vez só: quem vai ser atendido entra pela direita. */
+.visita { animation: entrar-em-cena 900ms var(--chegar) 150ms both; } .v2 { animation-delay: 270ms; }
+@keyframes entrar-em-cena { from { transform: translateX(420px); } }
+@keyframes piscar { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.1); } }
+@keyframes olhar-impressora { 0%, 2%, 37%, 100% { translate: none; } 5%, 19% { translate: -2.5px 3px; } 24%, 33% { translate: -4px -.5px; } }
+@keyframes olhar-leitor { 0%, 34%, 58%, 100% { translate: none; } 38%, 53% { translate: -1px 3.5px; } }
+@keyframes olhar-visita { 0%, 66%, 100% { translate: none; } 70%, 97% { translate: 4px .5px; } }
+@keyframes olhar-cracha { 0%, 70%, 100% { translate: none; } 75%, 96% { translate: -2.5px 2px; } }
+@keyframes inclinar { 0%, 35%, 60%, 100% { transform: none; } 41%, 52% { transform: rotate(-2.5deg); } }
+@keyframes agradecer { 0%, 84%, 95%, 100% { transform: none; } 87.5%, 91.5% { transform: rotate(-2.5deg) translateY(3px); } 89.5% { transform: translateY(.5px); } }
 [data-parada] .capa * { animation-play-state: paused; }
-[data-parada] :is(.bobina, .fita, .atendente, .braco, .visitante, .antes, .depois) { animation: none; }
+[data-parada] .visita { animation: none; }
 
 /* Da entrada para o início (e na saída) a capa encolhe ou cresce, em vez de piscar. */
 .capa { view-transition-name: capa; } .nome { view-transition-name: nome; } .palavras { view-transition-name: palavras; }
 ::view-transition { pointer-events: none; }
 ::view-transition-group(*) { animation-duration: 560ms; animation-timing-function: var(--chegar); }
-::view-transition-group(capa) { overflow: clip; }
+/* as duas cenas ficam no tamanho natural, presas no canto de baixo à direita: as pessoas não dão salto */
+::view-transition-group(capa) { overflow: clip; background: var(--escuro); }
 ::view-transition-old(root) { animation-duration: 140ms; }
-::view-transition-old(capa), ::view-transition-new(capa) { height: 100%; object-fit: cover; object-position: 100% 100%; animation-duration: 160ms; }
+::view-transition-old(capa), ::view-transition-new(capa) { height: 100%; object-fit: none; object-position: 100% 100%; animation-duration: 160ms; }
 
 /* ---------- a mesma moldura muda conforme a tela ---------- */
 body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
@@ -168,16 +174,14 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
 [data-tela=porta] .marca, [data-tela=inicio] :is(.marca, #inicio) { display: none; }
 
 /* entrada: capa de um lado, formulário do outro */
-[data-tela=porta] { grid-template: 'capa topo' auto 'capa tela' 1fr 'capa pe' auto / minmax(0, 1.42fr) minmax(420px, 1fr); }
+[data-tela=porta] { grid-template: 'topo topo' auto 'capa tela' 1fr 'capa pe' auto / minmax(0, 1.42fr) minmax(420px, 1fr); }
 [data-tela=porta] > header { display: contents; }
-[data-tela=porta] .topo { grid-area: topo; width: min(100%, 504px); height: auto; margin-inline: auto; padding: clamp(24px, 6vh, 56px) 48px 0; }
-/* os logos crescem com a altura da janela, sem passar da largura da coluna */
-[data-tela=porta] .marcas { --alto: min(max(76px, 13vh), 100px, 10.1vw - 24px); }
-[data-tela=porta] .capa { grid-area: capa; --luz: 95% 72% at 60% 88%; --lado: clamp(32px, 4.6vw, 88px); }
-[data-tela=porta] .lema { padding: clamp(40px, 8vh, 88px) var(--lado); }
+[data-tela=porta] .topo { grid-area: topo; }
+[data-tela=porta] .capa { grid-area: capa; --luz: 95% 76% at 62% 84%; --lado: clamp(32px, 4.6vw, 88px); }
+[data-tela=porta] .lema { padding: clamp(32px, 7vh, 80px) var(--lado); }
 [data-tela=porta] .nome { font-size: clamp(56px, 6.2vw, 108px); }
 [data-tela=porta] .palavras { gap: 8px 28px; margin-top: clamp(16px, 2.4vh, 28px); font-size: clamp(18px, 1.5vw, 24px); }
-[data-tela=porta] .cena { left: 0; width: 100%; max-height: calc(100dvh - 232px); }
+[data-tela=porta] .cena { left: 0; width: 100%; max-height: calc(100dvh - 292px); }
 [data-tela=porta] main { grid-area: tela; display: grid; align-items: center; }
 .porta { width: min(100%, 504px); margin-inline: auto; padding: clamp(24px, 5vh, 48px) 48px; }
 .porta h1 { font-size: clamp(26px, 2.2vw, 32px); }
@@ -191,19 +195,18 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
 .porta .formulario + .nota { margin-top: 20px; }
 [data-tela=porta] .pe { grid-area: pe; width: min(100%, 504px); margin-inline: auto; padding-inline: 48px; }
 
-/* início: a capa vira faixa e as caixas vêm logo abaixo */
-[data-tela=inicio] .capa { --luz: 48% 118% at 74% 80%; --lado: var(--margem); --alta: clamp(240px, min(35vh, 27vw), 372px); height: var(--alta); }
-[data-tela=inicio] .lema { padding: clamp(48px, 8.4vh, 84px) var(--lado) 0; }
-[data-tela=inicio] .nome { font-size: clamp(44px, 5vw, 64px); }
-[data-tela=inicio] .palavras { gap: 6px 22px; margin-top: 14px; font-size: 18px; }
-/* o desenho passa um pouco da faixa por baixo: as pessoas ficam maiores e o balcão, mais fino */
-[data-tela=inicio] .cena { right: calc(var(--margem) - 16px); width: min(var(--alta) * 2.2, 100vw - 2 * var(--margem) - 430px); aspect-ratio: 860 / 460; translate: 0 8%; }
+/* início: a capa vira faixa e as caixas vêm logo abaixo. A cena ocupa o que sobra ao lado do nome e pode entrar na margem direita. */
+[data-tela=inicio] .capa { --luz: 46% 118% at 78% 78%; --lado: var(--margem); --letra: clamp(48px, 5vw, 64px); --alta: clamp(248px, min(38vh, 27vw), 396px); --larga: calc(var(--alta) * 2.762); --vao: calc(var(--margem) + var(--letra) * 6.2 + 28px); height: var(--alta); }
+[data-tela=inicio] .lema { padding: calc(var(--alta) * .2) var(--lado) 0; }
+[data-tela=inicio] .nome { font-size: var(--letra); }
+[data-tela=inicio] .palavras { gap: 6px 22px; margin-top: 14px; font-size: clamp(16px, 1.45vw, 18px); }
+[data-tela=inicio] .cena { right: clamp(0px, 100vw - var(--vao) - var(--larga), var(--margem)); width: min(var(--larga), 100vw - var(--vao)); }
 [data-tela=inicio] .pausar { bottom: 0; }
 .inicio { padding: 40px var(--margem) 24px; }
 .caixas { list-style: none; margin-top: 24px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
 .caixas a { position: relative; display: grid; grid-template-columns: 176px minmax(0, 1fr) 24px; align-items: center; gap: 28px; height: 100%; padding-right: 24px; border: 1px solid var(--linha); border-radius: 16px; overflow: hidden; color: inherit; text-decoration: none; transition: border-color var(--suave), box-shadow 280ms ease-out, translate 280ms var(--chegar), scale 120ms ease-out; }
 .caixas a::after { content: ''; width: 11px; height: 11px; border: solid var(--laranja); border-width: 3px 3px 0 0; rotate: 45deg; transition: translate 280ms var(--chegar); }
-.caixas a:hover { border-color: #C4B1CC; box-shadow: 0 14px 32px -12px rgb(74 29 87 / .28); translate: 0 -3px; }
+.caixas a:hover { border-color: var(--cinza); box-shadow: 0 14px 32px -12px rgb(67 20 78 / .28); translate: 0 -3px; }
 .caixas a:hover::after { translate: 6px 0; }
 .caixas a:active { scale: .99; }
 .caixas h2 { font-size: 21px; line-height: 1.25; }
@@ -213,7 +216,7 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
 .limpo { transform-origin: 46px 0; transform: scaleX(.5); }
 .linha { transition: none; }
 .chave rect { fill: var(--laranja); } .chave circle { transform: translateX(11px); transition: transform 260ms var(--chegar); }
-.chave:last-child rect { fill: #B8A9B9; transition: fill 260ms; } .chave:last-child circle { transform: none; }
+.chave:last-child rect { fill: #A9A59D; transition: fill 260ms; } .chave:last-child circle { transform: none; }
 .caixas a:is(:hover, :focus-visible) .limpo { animation: limpar 2.4s ease-in-out infinite; }
 .caixas a:is(:hover, :focus-visible) .linha { animation: varrer 2.4s ease-in-out infinite; }
 .caixas a:is(:hover, :focus-visible) .chave:last-child rect { fill: var(--laranja); }
@@ -221,14 +224,14 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
 @keyframes limpar { 0%, 100% { transform: scaleX(.5); } 30%, 45% { transform: scaleX(1); } 80% { transform: scaleX(0); } }
 @keyframes varrer { 0%, 100% { transform: none; } 30%, 45% { transform: translateX(42px); } 80% { transform: translateX(-42px); } }
 .breve { margin-top: 40px; font-size: 17px; }
-.futuras { list-style: none; margin-top: 12px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; --traco: #7A6A7D; --detalhe: #B59FB7; }
+.futuras { list-style: none; margin-top: 12px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; --traco: var(--apoio); --detalhe: var(--lilas); }
 .futuras li { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 12px; background: var(--claro); }
 .futuras svg { flex: none; width: 36px; height: 36px; }
 .futuras h3 { font-size: 16px; font-weight: 500; line-height: 1.25; }
 
 /* gestão */
 .gestao { padding-bottom: 48px; }
-.gestao h1 { padding: 40px var(--margem); color: #fff; background: linear-gradient(100deg, var(--noite), #4F2060 26%, #7C2F7F 46%, #A93A6E 65%, #C8443F 84%, var(--laranja)); }
+.gestao h1 { padding: 40px var(--margem); color: #fff; background: linear-gradient(100deg, var(--escuro), var(--roxo) 40%, var(--meio) 68%, #D03E3F 86%, var(--laranja)); }
 .gestao section { margin: 48px var(--margem) 0; }
 .gestao h2 { font-size: 20px; }
 .gestao h2 + * { margin-top: 8px; }
@@ -261,45 +264,53 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
 .botoes { display: flex; flex-wrap: wrap; gap: 12px; }
 .janela .botoes { margin-top: 24px; }
 
+/* Até 1023 px o nome da área sai do topo: o "Início" já leva de volta. */
+@media (max-width: 1023px) { .marca, .lugar { display: none; } }
+@media (max-height: 480px) { .topo { --alto: 44px; min-height: 60px; } }
 /* Tela baixa e larga (celular deitado, zoom alto): continua lado a lado, para o formulário não ficar escondido embaixo da capa. */
 @media (min-width: 560px) and (max-width: 899px) and (orientation: landscape) {
-  [data-tela=porta] { grid-template: 'capa tela' 1fr 'capa topo' auto 'capa pe' auto / minmax(0, 1fr) minmax(300px, 1fr); }
-  [data-tela=porta] .topo { padding: 0 24px; }
-  [data-tela=porta] .marcas { --alto: 56px; }
+  [data-tela=porta] { grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr); }
   [data-tela=porta] .capa { --lado: 24px; }
-  [data-tela=porta] .lema { padding-block: 28px 0; }
+  [data-tela=porta] .lema { padding-block: 24px 0; }
   [data-tela=porta] .nome { font-size: clamp(30px, 5.4vw, 46px); }
   [data-tela=porta] .palavras { gap: 4px 14px; margin-top: 10px; font-size: clamp(13px, 1.9vw, 16px); }
-  [data-tela=porta] .cena { max-height: calc(100dvh - 124px); }
+  /* o formulário é mais alto que a janela: a cena para no fim da parte visível e o balcão continua até embaixo */
+  [data-tela=porta] .cena { bottom: auto; top: max(112px, 100dvh - 60px - 18.1vw); max-height: none; }
   .porta { padding: 24px; }
   [data-tela=porta] .pe { padding: 8px 24px 16px; }
 }
 @media (max-width: 899px) and (orientation: portrait), (max-width: 559px) {
   [data-tela=porta] { grid-template: 'topo' auto 'capa' auto 'tela' 1fr 'pe' auto / minmax(0, 1fr); }
-  [data-tela=porta] .topo { width: 100%; height: 64px; padding: 0 24px; }
-  [data-tela=porta] .marcas { --alto: clamp(36px, 20vw - 28px, 48px); }
-  [data-tela=porta] .capa { --lado: 24px; height: calc(116px + min(53.5vw, 300px)); }
-  [data-tela=porta] .lema { padding-block: 28px 0; }
-  [data-tela=porta] .nome { font-size: clamp(38px, 11.6vw, 64px); }
-  [data-tela=porta] .palavras { gap: 4px clamp(12px, 4.4vw, 24px); margin-top: 12px; font-size: clamp(14px, 4vw, 20px); }
-  [data-tela=porta] .cena { left: auto; right: 50%; translate: 50%; width: min(100%, 561px); }
-  [data-tela=porta] main { align-items: start; }
   .porta { padding: 32px 24px 24px; }
   .porta h1 { font-size: clamp(22px, 7.1vw, 26px); }
+  [data-tela=porta] main { align-items: start; }
   [data-tela=porta] .pe { padding-inline: 24px; }
+  [data-tela=porta] .capa { --lado: 24px; --letra: clamp(38px, 11.6vw, 64px); --alta: min(36.3vw, 260px); height: calc(var(--letra) * 1.4 + 62px + var(--alta)); }
+  [data-tela=porta] .lema { padding-block: 26px 0; }
+  [data-tela=porta] .nome { font-size: var(--letra); }
+  [data-tela=porta] .palavras { gap: 4px clamp(12px, 4.4vw, 24px); margin-top: 12px; font-size: clamp(14px, 4vw, 20px); }
+  [data-tela=porta] .cena { left: auto; right: 50%; translate: 50%; width: calc(var(--alta) * 2.762); max-height: none; }
 }
-@media (max-width: 899px) { .futuras { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 767px) {
-  .topo { height: 64px; gap: 12px; }
-  .topo nav { gap: 16px; }
-  .marcas { --alto: clamp(36px, 20vw - 28px, 48px); }
-  .trilha > :not(.marcas), #quem span, [data-tela=gestao] #quem, .topo:has(#atualizar:not([hidden])) .trilha { display: none; }
-  .pausar { bottom: 0; }
-  [data-tela=inicio] .capa { --luz: 90% 74% at 62% 90%; height: 250px; }
-  [data-tela=inicio] .lema { padding-top: 26px; }
-  [data-tela=inicio] .nome { font-size: 36px; }
+@media (max-width: 899px) {
+  .futuras { grid-template-columns: repeat(2, 1fr); }
+  /* o nome fica em cima e a cena, inteira, embaixo */
+  [data-tela=inicio] .capa { --luz: 90% 74% at 66% 86%; --letra: clamp(36px, 10vw, 52px); --alta: min(36.3vw, 260px, max(46vh, 130px)); height: calc(var(--letra) + 74px + var(--alta)); }
+  [data-tela=inicio] .lema { padding-top: 24px; }
   [data-tela=inicio] .palavras { gap: 4px 14px; margin-top: 10px; font-size: clamp(14px, 3.7vw, 18px); }
-  [data-tela=inicio] .cena { right: -10px; width: auto; height: 172px; translate: none; }
+  [data-tela=inicio] .cena { right: 50%; translate: 50%; width: var(--larga); }
+  .pausar { bottom: 0; }
+}
+@media (max-width: 767px) {
+  /* logos na primeira linha, um em cada canto; o menu, na segunda */
+  .topo { --alto: clamp(36px, 11.6vw, 46px); flex-wrap: wrap; gap: 0 12px; padding-block: 10px 0; }
+  .topo:has(nav[hidden]) { padding-bottom: 10px; }
+  .gspa { gap: clamp(7px, 2.4vw, 11px); font-size: clamp(12px, 3.6vw, 14px); }
+  .aperam { margin-left: auto; height: calc(var(--alto) * .58); }
+  .topo nav { order: 1; flex: 0 0 100%; justify-content: space-between; margin-top: 10px; padding: 2px 0; border: solid var(--linha); border-width: 1px 0 0; }
+  .topo:has(#atualizar:not([hidden])) #quem { display: none; }
+  /* no desenho pequeno, a frase do balcão cresce para continuar legível */
+  .juntos { font-size: 52px; }
+  .pausar { bottom: -7px; }
   .inicio { padding-top: 28px; }
   .caixas { gap: 16px; margin-top: 20px; }
   .caixas a { grid-template-columns: clamp(92px, 27vw, 112px) minmax(0, 1fr) 14px; gap: clamp(12px, 4.4vw, 18px); padding-right: 18px; }

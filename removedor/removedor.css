@@ -11,7 +11,7 @@ body:has(#inicio:not([hidden])) .topo::after { display: none; }
 .abertura p { margin-top: 18px; font-size: clamp(17px, 1.4vw, 19px); }
 .acao { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 32px; }
 .claro { padding: 0 30px; min-height: 54px; background: #fff; color: var(--roxo); font-weight: 600; font-size: 17px; box-shadow: 0 10px 26px -12px rgb(28 8 34 / .7); transition: background-color var(--suave), translate 260ms var(--chegar), box-shadow 260ms ease-out, opacity var(--suave), scale 120ms ease-out; }
-.claro:hover:not(:disabled) { background: #FFE9DD; translate: 0 -2px; box-shadow: 0 16px 30px -12px rgb(28 8 34 / .8); }
+.claro:hover:not(:disabled) { background: #FCEBE2; translate: 0 -2px; box-shadow: 0 16px 30px -12px rgb(28 8 34 / .8); }
 .claro:focus-visible { outline-color: #fff; }
 @media (pointer: coarse) { .acao span { display: none; } }
 .promessa { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; padding: 22px var(--margem); color: var(--apoio); }
@@ -49,7 +49,7 @@ body:has(#inicio:not([hidden])) .topo::after { display: none; }
 .fundo label:first-of-type span { border-radius: 10px 0 0 10px; border-right: 0; }
 .fundo label:last-of-type span { border-radius: 0 10px 10px 0; }
 .fundo label:hover span { color: var(--tinta); }
-.fundo input:checked + span { color: var(--roxo); background: #F1EAF4; font-weight: 500; }
+.fundo input:checked + span { color: var(--roxo); background: #F7EAF5; font-weight: 500; }
 .fundo input:focus-visible + span { outline: 2px solid var(--roxo); outline-offset: 2px; }
 .lote { display: flex; align-items: center; gap: 16px; }
 
@@ -64,7 +64,7 @@ body:has(#inicio:not([hidden])) .topo::after { display: none; }
 [data-estado=pronta] .depois::after, [data-estado=recortando] .depois::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 100%; border-left: 3px solid var(--laranja); }
 [data-estado=pronta] .depois::after { translate: 105%; animation: varrer-foto 620ms var(--chegar); }
 [data-estado=pronta] .depois { background: #fff; box-shadow: inset 0 0 0 1px var(--linha); }
-[data-fundo=transparente] [data-estado=pronta] .depois, [data-fundo=transparente] .palco canvas { background: repeating-conic-gradient(#EAE6ED 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
+[data-fundo=transparente] [data-estado=pronta] .depois, [data-fundo=transparente] .palco canvas { background: repeating-conic-gradient(#EEEDEA 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
 [data-estado=recortando] .depois::after { background: linear-gradient(90deg, rgb(225 85 38 / .22), rgb(225 85 38 / 0) 45%); animation: varrer-foto 1.8s ease-in-out infinite alternate; }
 .foto h3 { margin-top: 12px; font-size: 16px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .estado { font-size: 15px; color: var(--apoio); }
@@ -82,8 +82,8 @@ body:has(#inicio:not([hidden])) .topo::after { display: none; }
 .fio { position: absolute; inset: 0 0 auto; height: 3px; background: var(--linha); overflow: hidden; }
 .fio i { display: block; height: 3px; width: 100%; background: var(--fita); transform: scaleX(0); transform-origin: 0 0; transition: transform 240ms linear; }
 
-.solte { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: rgb(43 16 52 / .93); color: #fff; font: 28px Titulo, 'Segoe UI', sans-serif; opacity: 0; pointer-events: none; transition: opacity var(--suave); }
-.solte::after { content: ''; position: absolute; inset: 20px; border: 3px dashed #FFB99B; border-radius: 20px; transition: inset 320ms var(--chegar); }
+.solte { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: rgb(67 20 78 / .94); color: #fff; font: 28px Titulo, 'Segoe UI', sans-serif; opacity: 0; pointer-events: none; transition: opacity var(--suave); }
+.solte::after { content: ''; position: absolute; inset: 20px; border: 3px dashed var(--lilas); border-radius: 20px; transition: inset 320ms var(--chegar); }
 .solte.ativo::after { inset: 32px; }
 .solte.ativo { opacity: 1; }
 .aviso { position: fixed; left: 50%; bottom: 72px; z-index: 8; translate: -50% 0; display: flex; align-items: center; gap: 24px; min-height: 48px; padding: 0 8px 0 20px; border-radius: 12px; background: var(--tinta); color: #fff; box-shadow: 0 10px 28px -8px rgb(36 13 44 / .5); animation: chegar-aviso 260ms var(--chegar); }
