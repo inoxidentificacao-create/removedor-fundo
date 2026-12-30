@@ -1,4 +1,4 @@
-// Teste do app inteiro no Chrome, do primeiro acesso ao arquivo baixado.
+// Teste do removedor de fundo inteiro no Chrome, do primeiro acesso ao arquivo baixado. Entra com o passe que a tela inicial daria.
 // As fotos ficam FORA do repositório e entram pelo caminho da pasta:
 //   node testes/navegador.cjs <endereço do app> <pasta com pelo menos 3 fotos> [fluxo|ajuste|semrede|erros]
 const { chromium } = require('playwright'), fs = require('fs'), os = require('os'), path = require('path'), assert = require('assert/strict');
@@ -11,7 +11,7 @@ async function abrir() {
   const p = await contexto.newPage(), problemas = [], fora = [];
   p.on('pageerror', e => problemas.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/XNNPACK/.test(m.text())) problemas.push(m.text()); });
   contexto.on('request', r => { if (!r.url().startsWith(new URL(endereco).origin) && !/^(blob|data):/.test(r.url())) fora.push(r.url()); });
-  await p.goto(endereco); await p.getByText('Pronto para usar').waitFor({ timeout: 60000 });
+  await contexto.addInitScript(() => localStorage.setItem('identifica.passe', Date.now() + 864e5)); await p.goto(new URL('removedor/', endereco).href); await p.getByText('Pronto para usar').waitFor({ timeout: 60000 });
   return { navegador, contexto, p, problemas, fora };
 }
 const botao = (p, name) => p.getByRole('button', { name }), item = (p, nome) => p.getByRole('listitem').filter({ hasText: nome });

@@ -1,6 +1,6 @@
 // Janela de ajuste: arrastar, aproximar, girar e clarear. A prévia usa o mesmo desenho do arquivo final.
-import { girarEm, juntar, SAIDA } from './motor/recorte.js';
-import { desenhar } from './motor/desenho.js';
+import { girarEm, juntar, SAIDA } from '../motor/recorte.js';
+import { desenhar } from '../motor/desenho.js';
 
 export function ligarAjuste({ lista, abrirCamada, semAjuste, branco, pendente, selo, aoMudar, aoAprovar, aoFechar }) {
   const $ = id => document.getElementById(id), janela = $('ajustar'), tela = janela.querySelector('canvas'), palco = tela.parentElement, g = tela.getContext('2d', { willReadFrequently: true });

@@ -4,28 +4,64 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 
-// Roda o sw.js de verdade com um navegador mínimo de mentira: guarda (cache) e rede são tabelas de endereço para texto.
-function ligar(guarda, rede) {
-  const escuta = {}, base = 'https://exemplo/removedor-fundo/', semBusca = u => u.split('?')[0], pedidos = [];
-  const caches = { match: async (r, o = {}) => { const alvo = r.url ?? new URL(r, base).href, k = Object.keys(guarda).find(u => o.ignoreSearch ? semBusca(base + u) === semBusca(alvo) : base + u === alvo); return k === undefined ? undefined : new Response(guarda[k]); } };
-  const self = { registration: { scope: base }, addEventListener: (nome, f) => { escuta[nome] = f; } };
-  vm.runInNewContext(fs.readFileSync(path.join(import.meta.dirname, '../sw.js'), 'utf8'), { self, caches, Headers, Response, Request, URL, fetch: async r => { pedidos.push(r.url); return new Response(rede[r.url.slice(base.length)] ?? 'da rede'); } });
-  return { pedidos, pedir: (url, mode = 'cors') => new Promise((ok, falha) => escuta.fetch({ request: { url: base + url, method: 'GET', mode }, respondWith: p => p.then(ok, falha) })) };
+// Roda o sw.js de verdade com um navegador mínimo de mentira: gavetas (caches) e rede são tabelas de endereço para texto.
+const BASE = 'https://exemplo/removedor-fundo/', BANCO = 'https://bosioymvbsomjeerilka.supabase.co';
+function ligar(gavetas = {}, rede = {}) {
+  const escuta = {}, semBusca = u => u.split('?')[0], pedidos = [], nome = r => (r.url ?? new URL(r, BASE).href).slice(BASE.length);
+  const achar = (g, r, o = {}) => { const k = Object.keys(g).find(u => o.ignoreSearch ? semBusca(u) === semBusca(nome(r)) : u === nome(r)); return k === undefined ? undefined : new Response(g[k]); };
+  const caches = {
+    match: async (r, o) => { for (const g of Object.values(gavetas)) { const x = achar(g, r, o); if (x) return x; } }, has: async n => n in gavetas, keys: async () => Object.keys(gavetas), delete: async n => delete gavetas[n],
+    open: async n => { const g = gavetas[n] ??= {}; return { match: async (r, o) => achar(g, r, o), addAll: async l => { for (const r of l) g[nome(r)] = 'guardado agora'; } }; },
+  };
+  const self = { registration: { scope: BASE }, clients: { claim: async () => {} }, addEventListener: (n, f) => { escuta[n] = f; } };
+  class Pedido { constructor(u, o) { Object.assign(this, { url: new URL(u, BASE).href, cache: o?.cache }); } }
+  vm.runInNewContext(fs.readFileSync(path.join(import.meta.dirname, '../sw.js'), 'utf8'), { self, caches, Headers, Response, Request: Pedido, URL, fetch: async r => { pedidos.push(nome(r)); return new Response(rede[nome(r)] ?? 'da rede'); } });
+  const esperar = async (n, e = {}) => { const partes = []; escuta[n]({ ...e, waitUntil: p => partes.push(p) }); await Promise.all(partes); };
+  const pedir = async (url, mode = 'cors') => { const partes = []; let r; escuta.fetch({ request: { url: BASE + url, method: 'GET', mode }, waitUntil: p => partes.push(p), respondWith: p => { r = p; } }); r = await r; await Promise.all(partes); return r; };
+  return { gavetas, pedidos, pedir, instalar: () => esperar('install'), ativar: () => esperar('activate') };
 }
+const casca = g => Object.keys(g).find(n => n.startsWith('identifica-'));
 
 test('abre pelo que está guardado, sem usar a internet', async () => {
-  const s = ligar({ '': 'tela' }, {}); assert.equal(await (await s.pedir('?origem=atalho', 'navigate')).text(), 'tela'); assert.deepEqual(s.pedidos, []);
+  const s = ligar({ c: { '': 'tela' } }); assert.equal(await (await s.pedir('?origem=atalho', 'navigate')).text(), 'tela'); assert.deepEqual(s.pedidos, []);
 });
 
 test('arquivo grande que mudou vem da internet, não da versão antiga guardada', async () => {
-  const s = ligar({ 'modelo/a.bin?v=velho': 'velho' }, { 'modelo/a.bin?v=novo': 'novo' }); assert.equal(await (await s.pedir('modelo/a.bin?v=novo')).text(), 'novo');
+  const s = ligar({ c: { 'modelo/a.bin?v=velho': 'velho' } }, { 'modelo/a.bin?v=novo': 'novo' }); assert.equal(await (await s.pedir('modelo/a.bin?v=novo')).text(), 'novo');
 });
 
 test('biblioteca que pede o arquivo sem a versão no endereço recebe o guardado', async () => {
-  const s = ligar({ 'terceiros/pdfjs/wasm/openjpeg.wasm?v=abc': 'guardado' }, {}); assert.equal(await (await s.pedir('terceiros/pdfjs/wasm/openjpeg.wasm')).text(), 'guardado');
+  const s = ligar({ c: { 'terceiros/pdfjs/wasm/openjpeg.wasm?v=abc': 'guardado' } }); assert.equal(await (await s.pedir('terceiros/pdfjs/wasm/openjpeg.wasm')).text(), 'guardado');
 });
 
-test('toda resposta leva os cabeçalhos que liberam os núcleos e travam o envio para fora', async () => {
-  const r = await ligar({}, {}).pedir('motor/modelo.js');
-  assert.equal(r.headers.get('Cross-Origin-Opener-Policy'), 'same-origin'); assert.equal(r.headers.get('Cross-Origin-Embedder-Policy'), 'require-corp'); assert.match(r.headers.get('Content-Security-Policy'), /connect-src 'self'/);
+test('o removedor e o motor levam os cabeçalhos que liberam os núcleos e travam o envio para fora', async () => {
+  for (const [url, modo] of [['removedor/', 'navigate'], ['removedor/removedor.js'], ['motor/modelo.js'], ['terceiros/ort/ort.wasm.min.mjs']]) {
+    const h = (await ligar().pedir(url, modo)).headers, csp = h.get('Content-Security-Policy');
+    assert.equal(h.get('Cross-Origin-Opener-Policy'), 'same-origin', url); assert.equal(h.get('Cross-Origin-Embedder-Policy'), 'require-corp', url); assert.match(csp, /connect-src 'self' blob: data:;/, url); assert.ok(!csp.includes('supabase'), url);
+  }
+});
+
+test('só a tela inicial fala com o banco, e com mais ninguém', async () => {
+  for (const url of ['', 'index.html', '?x=1']) {
+    const csp = (await ligar().pedir(url, 'navigate')).headers.get('Content-Security-Policy'); assert.match(csp, new RegExp(`connect-src ${BANCO};`), url); assert.ok(!/unsafe|\*|data:|blob:/.test(csp), csp);
+  }
+});
+
+test('nenhuma tela pode ser aberta dentro de outro site', async () => { for (const url of ['', 'removedor/']) assert.match((await ligar().pedir(url, 'navigate')).headers.get('Content-Security-Policy'), /frame-ancestors 'none'/, url); });
+
+test('quem não usa o removedor não baixa os arquivos dele', async () => {
+  const s = ligar(); await s.instalar(); const lista = Object.keys(s.gavetas[casca(s.gavetas)]); assert.ok(lista.includes('') && lista.includes('app.js')); assert.deepEqual(lista.filter(n => /^(removedor|motor)\/|ort|mediapipe/.test(n)), []);
+});
+
+test('quem já usa o removedor recebe a versão nova dele junto', async () => {
+  const s = ligar({ 'removedor-pesados': {} }); await s.instalar(); const lista = Object.keys(s.gavetas[casca(s.gavetas)]); for (const n of ['', 'removedor/', 'motor/modelo.js']) assert.ok(lista.includes(n), n);
+});
+
+test('abrir o removedor pela primeira vez guarda tudo o que ele precisa para abrir sem internet', async () => {
+  const s = ligar(); await s.instalar(); assert.equal(await (await s.pedir('removedor/', 'navigate')).text(), 'da rede'); const lista = Object.keys(s.gavetas[casca(s.gavetas)]); for (const n of ['removedor/', 'removedor/removedor.js', 'motor/preparo.js']) assert.ok(lista.includes(n), n);
+});
+
+test('trocar de versão apaga só as telas antigas, nunca os 255 MB do removedor', async () => {
+  const s = ligar({ 'removedor-casca-1.0.0': {}, 'identifica-0.0.1': {}, 'removedor-pesados': { x: '1' }, outra: {} }); await s.instalar(); const nova = Object.keys(s.gavetas).filter(casca2 => casca2.startsWith('identifica-') && casca2 !== 'identifica-0.0.1'); await s.ativar();
+  assert.deepEqual(Object.keys(s.gavetas).sort(), ['outra', 'removedor-pesados', ...nova].sort());
 });

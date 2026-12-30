@@ -1,7 +1,7 @@
 {
-  "name": "Removedor de fundo",
-  "short_name": "Removedor de fundo",
-  "description": "Tira o fundo e enquadra em 3x4 fotos para crachá, sem enviar nada pela internet.",
+  "name": "Identifica+",
+  "short_name": "Identifica+",
+  "description": "Serviços da Identificação.",
   "lang": "pt-BR",
   "id": "./",
   "start_url": "./",
