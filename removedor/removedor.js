@@ -7,7 +7,7 @@ import { nomeDeSaida, nomesUnicos, zip } from '../motor/saida.js';
 import { ligarAjuste } from './ajustar.js';
 import { ligarPausa } from '../tela.js';
 
-const VERSAO = '2.1.0';
+const VERSAO = '2.1.1';
 const $ = id => document.getElementById(id), criar = (tag, props, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
 const ABAS = { todas: 'Todas', prontas: 'Prontas', revisar: 'Revisar', outra: 'Pedir outra' };
 let fotos = [], aba = 'todas', numero = 0, aberto = false, programaPronto = false, andando = false, guardado = false, emUso;

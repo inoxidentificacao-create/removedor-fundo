@@ -14,11 +14,10 @@
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-html { scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
-html:has(dialog[open]) { overflow: hidden; }
-body { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; font: 400 16px/1.5 Plex, 'Segoe UI', system-ui, sans-serif; color: var(--tinta); background: #fff; font-variant-numeric: tabular-nums; }
+html { -webkit-text-size-adjust: 100%; }
+body { min-height: 100dvh; display: grid; grid-template: auto 1fr auto / minmax(0, 1fr); font: 400 16px/1.5 Plex, 'Segoe UI', system-ui, sans-serif; color: var(--tinta); background: #fff; font-variant-numeric: tabular-nums; }
 h1, h2, h3 { font-weight: 600; text-wrap: balance; }
-h1, h2, .marca, .nome { font-family: Titulo, 'Segoe UI', system-ui, sans-serif; letter-spacing: -.02em; }
+h1, h2, .marca, .nome { font-family: Titulo, 'Segoe UI', system-ui, sans-serif; letter-spacing: -.02em; word-spacing: .09em; }
 h1 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; }
 h1:focus { outline: none; }
 a { color: var(--roxo); text-underline-offset: 3px; }
@@ -67,7 +66,9 @@ a.principal { display: inline-grid; place-items: center; min-height: 40px; borde
 
 /* ---------- janelas ---------- */
 dialog { margin: auto; padding: 0; border: 0; border-radius: 16px; color: inherit; background: #fff; max-width: none; max-height: calc(100dvh - 32px); box-shadow: 0 16px 56px rgb(36 13 44 / .28); }
-dialog::backdrop { background: rgb(36 13 44 / .55); }
+dialog::backdrop { background: rgb(36 13 44 / .55); overflow: auto; }
+/* Rolar com a janela aberta não mexe na página atrás. A barra de rolagem continua no lugar, então nada pula. */
+dialog, dialog::backdrop { overscroll-behavior: contain; }
 dialog[open] { animation: abrir 240ms var(--chegar); }
 dialog[open]::backdrop { animation: surgir 200ms ease-out; }
 .painel-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
@@ -170,7 +171,8 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
 [data-tela=porta] { grid-template: 'capa topo' auto 'capa tela' 1fr 'capa pe' auto / minmax(0, 1.42fr) minmax(420px, 1fr); }
 [data-tela=porta] > header { display: contents; }
 [data-tela=porta] .topo { grid-area: topo; width: min(100%, 504px); height: auto; margin-inline: auto; padding: clamp(24px, 6vh, 56px) 48px 0; }
-[data-tela=porta] .marcas { --alto: clamp(76px, 13vh, 104px); }
+/* os logos crescem com a altura da janela, sem passar da largura da coluna */
+[data-tela=porta] .marcas { --alto: min(max(76px, 13vh), 100px, 10.1vw - 24px); }
 [data-tela=porta] .capa { grid-area: capa; --luz: 95% 72% at 60% 88%; --lado: clamp(32px, 4.6vw, 88px); }
 [data-tela=porta] .lema { padding: clamp(40px, 8vh, 88px) var(--lado); }
 [data-tela=porta] .nome { font-size: clamp(56px, 6.2vw, 108px); }
@@ -195,7 +197,7 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
 [data-tela=inicio] .nome { font-size: clamp(44px, 5vw, 64px); }
 [data-tela=inicio] .palavras { gap: 6px 22px; margin-top: 14px; font-size: 18px; }
 /* o desenho passa um pouco da faixa por baixo: as pessoas ficam maiores e o balcão, mais fino */
-[data-tela=inicio] .cena { right: calc(var(--margem) - 16px); width: min(var(--alta) * 2.2, 100vw - 2 * var(--margem) - 430px); aspect-ratio: 860 / 460; translate: 0 11%; }
+[data-tela=inicio] .cena { right: calc(var(--margem) - 16px); width: min(var(--alta) * 2.2, 100vw - 2 * var(--margem) - 430px); aspect-ratio: 860 / 460; translate: 0 8%; }
 [data-tela=inicio] .pausar { bottom: 0; }
 .inicio { padding: 40px var(--margem) 24px; }
 .caixas { list-style: none; margin-top: 24px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
@@ -275,7 +277,7 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
 @media (max-width: 899px) and (orientation: portrait), (max-width: 559px) {
   [data-tela=porta] { grid-template: 'topo' auto 'capa' auto 'tela' 1fr 'pe' auto / minmax(0, 1fr); }
   [data-tela=porta] .topo { width: 100%; height: 64px; padding: 0 24px; }
-  [data-tela=porta] .marcas { --alto: 48px; }
+  [data-tela=porta] .marcas { --alto: clamp(36px, 20vw - 28px, 48px); }
   [data-tela=porta] .capa { --lado: 24px; height: calc(116px + min(53.5vw, 300px)); }
   [data-tela=porta] .lema { padding-block: 28px 0; }
   [data-tela=porta] .nome { font-size: clamp(38px, 11.6vw, 64px); }
@@ -283,14 +285,14 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
   [data-tela=porta] .cena { left: auto; right: 50%; translate: 50%; width: min(100%, 561px); }
   [data-tela=porta] main { align-items: start; }
   .porta { padding: 32px 24px 24px; }
-  .porta h1 { font-size: clamp(22px, 7.3vw, 26px); }
+  .porta h1 { font-size: clamp(22px, 7.1vw, 26px); }
   [data-tela=porta] .pe { padding-inline: 24px; }
 }
 @media (max-width: 899px) { .futuras { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 767px) {
-  .topo { height: 64px; gap: 16px; }
-  .topo nav { gap: 18px; }
-  .marcas { --alto: 48px; }
+  .topo { height: 64px; gap: 12px; }
+  .topo nav { gap: 16px; }
+  .marcas { --alto: clamp(36px, 20vw - 28px, 48px); }
   .trilha > :not(.marcas), #quem span, [data-tela=gestao] #quem, .topo:has(#atualizar:not([hidden])) .trilha { display: none; }
   .pausar { bottom: 0; }
   [data-tela=inicio] .capa { --luz: 90% 74% at 62% 90%; height: 250px; }
