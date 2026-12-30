@@ -35,14 +35,15 @@ Limites conhecidos:
 Não há etapa de montagem: o que está no repositório é o que vai ao ar. As regras estão em `CLAUDE.md`, as licenças em `licencas/LEIA-ME.md`.
 
 ```
-index.html, app.js      entrada, ativação do acesso e caixinhas (a lista AREAS)
+index.html, app.js      capa animada, entrada, ativação do acesso e caixinhas (a lista AREAS)
 gestao.js               quem pode entrar, links e histórico
 banco.js, tela.js       conversa com o banco de dados e peças de tela
-estilo.css              cores, botões, campos e janelas de todas as telas
+estilo.css              cores, botões, campos, janelas e o movimento da capa, para todas as telas
 removedor/              removedor de fundo: tela, fila de fotos e janela de ajuste
 motor/                  contas do recorte, rosto, modelo, leitura e gravação de arquivos
 modelo/                 modelo dividido em partes, por causa do limite de tamanho do GitHub
-terceiros/, licencas/, ferramentas/   bibliotecas, licenças e o script que as monta
+icones/, marcas/        ícone do app e os logos da Aperam e da GSPA
+terceiros/, licencas/, ferramentas/   bibliotecas, letras, licenças e os scripts que as montam
 sw.js                   abre sem internet e aplica as travas de rede de cada tela
 testes/                 node --test "testes/*.test.mjs"
                         node testes/navegador.cjs <endereço> <pasta de fotos fora do repositório>

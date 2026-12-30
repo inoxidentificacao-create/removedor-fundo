@@ -22,6 +22,16 @@
 4. `git push origin main main:gh-pages`. O GitHub Pages publica o ramo `gh-pages`, que é sempre igual ao `main`.
 5. Mudança que depende do banco: aplique primeiro no banco, de um jeito que a versão antiga da tela continue funcionando, e só então publique.
 
+## Visual
+
+- Pedido de quem cuida do app: cara de atendimento, desenho com animação contínua na página inicial, degradê nas cores da Aperam, botões animados, pouca escrita e nada com cara de IA. "+Rápido, +Eficiente, +Praticidade" são palavras dessa pessoa: não troque.
+- A ideia é uma só em todas as telas: o aço quente esfriando (do laranja ao roxo) e a fita de aço que leva o pedido até ficar pronto. As cores e a fita estão em `:root` de `estilo.css`. O roxo (`#733081`) e o laranja (`#E15526`) foram medidos no logo oficial da Aperam.
+- Logos da Aperam e da GSPA: cópias menores dos arquivos oficiais, em `marcas/`. Os originais estão em `/mnt/project-files/identifica/marcas/`. Sempre sobre branco, sem redesenhar, recolorir nem animar. Ficam na barra branca do topo e, na entrada, acima do formulário. Imagem nova entra na lista `INICIO` de `sw.js` e na lista de `testes/publicacao.test.mjs`.
+- Os desenhos são SVG escrito no HTML e o movimento está todo no CSS, só com `transform` e `opacity`. O movimento contínuo usa `steps()`, 30 quadros por segundo. Sem placa de vídeo a entrada gasta 14% de um núcleo; a 60 quadros gastava 26%, e com um brilho pulsando na capa inteira, 50%. Meça antes de acrescentar outro.
+- Todo desenho precisa ficar bom parado: há botão de pausa (`ligarPausa`, em `tela.js`) e quem pede menos movimento no sistema não vê nenhum. A pose parada é o `transform` fora da animação.
+- Na tela de trabalho das fotos só se mexe a linha da foto que está sendo recortada: o processador é do modelo.
+- Texto branco sobre laranja puro não tem contraste. Nos botões o laranja fica só na ponta.
+
 ## Decisões
 
 - `motor/recorte.js` é a tradução fiel do código que gerou as 48 fotos aprovadas em 30/12/2026. Mudança ali exige comparar com aquelas fotos, que estão nos arquivos do projeto, não aqui.

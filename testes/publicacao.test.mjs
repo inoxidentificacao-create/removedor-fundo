@@ -9,8 +9,8 @@ import { PESADOS } from '../motor/pesados.js';
 const raiz = path.join(import.meta.dirname, '..'), ler = n => fs.readFileSync(path.join(raiz, n), 'utf8');
 const tudo = (d = '') => fs.readdirSync(path.join(raiz, d), { withFileTypes: true }).filter(e => e.name !== '.git' && e.name !== 'node_modules').flatMap(e => e.isDirectory() ? tudo(path.join(d, e.name)) : [path.join(d, e.name)]);
 
-test('nenhuma foto, PDF ou ZIP no repositório; PNG só os ícones do app', () => {
-  const suspeitos = tudo().filter(f => /\.(jpe?g|heic|heif|webp|avif|bmp|gif|tiff?|pdf|zip|rar|png)$/i.test(f) && !/^icones\/icone-(192|512)\.png$/.test(f));
+test('nenhuma foto, PDF ou ZIP no repositório; imagem só os ícones do app e os logos', () => {
+  const suspeitos = tudo().filter(f => /\.(jpe?g|heic|heif|webp|avif|bmp|gif|tiff?|pdf|zip|rar|png)$/i.test(f) && !/^(icones\/icone-(192|512)\.png|marcas\/(aperam|gspa)\.webp)$/.test(f));
   assert.deepEqual(suspeitos, []);
 });
 
@@ -22,7 +22,7 @@ test('a versão é a mesma nas telas e no service worker', () => {
 test('o service worker guarda todos os arquivos do app, e nenhum que não exista', () => {
   const lista = nome => ler('sw.js').match(new RegExp(`${nome} = \\[([^\\]]+)\\]`))[1].match(/'([^']+)'/g).map(s => s.slice(1, -1)), inicio = lista('INICIO'), removedor = lista('REMOVEDOR');
   for (const n of [...inicio, ...removedor]) assert.ok(n.endsWith('/') ? fs.existsSync(path.join(raiz, n, 'index.html')) : fs.existsSync(path.join(raiz, n)), `falta ${n}`);
-  const codigo = tudo().filter(f => /^((motor|removedor)\/)?[^/]+\.(js|css)$/.test(f) && f !== 'sw.js');
+  const codigo = tudo().filter(f => /^((motor|removedor)\/)?[^/]+\.(js|css)$|^marcas\//.test(f) && f !== 'sw.js');
   assert.deepEqual(codigo.filter(f => !(/^(motor|removedor)\//.test(f) ? removedor : inicio).includes(f)), []);
 });
 

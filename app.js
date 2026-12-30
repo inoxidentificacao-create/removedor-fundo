@@ -89,7 +89,8 @@ const semResposta = (oque, denovo) => mostrar('', porta(`Não deu para abrir ${o
 
 function rota() {
   const [nome, codigo] = location.hash.slice(1).split('='), pessoa = eu(); ativando = false;
-  $('conta').hidden = !pessoa; $('inicio').hidden = !(nome === 'gestao' && pessoa?.papel === 'gestor'); $('quem').textContent = pessoa?.nome ?? '';
+  $('conta').hidden = !pessoa; $('inicio').hidden = !(nome === 'gestao' && pessoa?.papel === 'gestor');
+  const [primeiro, ...resto] = (pessoa?.nome ?? '').split(' '); $('quem').replaceChildren(primeiro, criar('span', { textContent: ` ${resto.join(' ')}` })); // no celular só cabe o primeiro nome
   if (nome === 'ativar') { history.replaceState(null, '', location.pathname); return telaAtivar(codigo); } // o código não fica no endereço nem no histórico do navegador
   if (!pessoa) return telaEntrar();
   if (nome === 'removedor' && usaRemovedor()) return irAoRemovedor();

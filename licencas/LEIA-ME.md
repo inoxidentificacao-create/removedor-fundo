@@ -13,4 +13,6 @@ Built with DINOv3.
 | IBM Plex Sans 6.0.1 | letra da tela | IBM | SIL Open Font License 1.1, em `ibm-plex-LICENSE.txt` |
 | Hubot Sans 6.0.3 | letra dos títulos e do nome | GitHub | SIL Open Font License 1.1, em `hubot-sans-LICENSE.txt`. **Modificada**: uma largura e um peso só, com as letras do português, e por isso com outro nome (Identifica Titulo) |
 
+Os logos em `marcas/` são da Aperam e da Segurança Patrimonial (GSPA). Nenhuma licença daqui permite usá-los em outro lugar.
+
 `ferramentas/terceiros.mjs` e `ferramentas/titulo.py` mostram exatamente como cada arquivo foi montado a partir do pacote original.

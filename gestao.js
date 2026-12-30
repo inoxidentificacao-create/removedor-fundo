@@ -10,7 +10,7 @@ export function abrir({ eu, conferir }) {
   const historico = criar('ol', { className: 'historico' }), mais = criar('button', { className: 'texto', textContent: 'Ver mais antigos', hidden: true }), ondeHistorico = criar('div', { className: 'espera' });
 
   mostrar('Gestão', criar('section', { className: 'gestao' }, criar('h1', { textContent: 'Gestão' }),
-    criar('section', {}, criar('h2', { textContent: 'Autorizar e-mail' }), criar('p', { className: 'apoio', textContent: 'A pessoa passa a usar o removedor de fundo. Ela mesma cria a senha, pelo link que aparece em seguida.' }),
+    criar('section', {}, criar('h2', { textContent: 'Autorizar e-mail' }), criar('p', { className: 'apoio', textContent: 'Libera o removedor de fundo. A pessoa cria a senha pelo link que aparece em seguida.' }),
       formulario({ botao: 'Autorizar', ocupado: 'Autorizando', classe: 'formulario deitado', async enviar({ nome, email }, f) { dizer(''); const id = await pedir('autorizar', { nome, email }); f.reset(); await gerarLink({ id, nome: nome.trim(), email: email.trim().toLowerCase(), ativa: false }); } },
         campo('Nome', { name: 'nome', maxLength: 80, autocomplete: 'off', autocapitalize: 'words' }), campo('E-mail', { name: 'email', type: 'email', maxLength: 254, autocomplete: 'off' }))),
     criar('section', {}, criar('h2', { textContent: 'Pessoas' }), recado, ondePessoas), criar('section', {}, criar('h2', { textContent: 'Histórico' }), ondeHistorico)));
