@@ -6,13 +6,14 @@ import { $, campo, criar, formulario, mostrar } from './tela.js';
 const VERSAO = '2.0.0', EU = 'identifica.eu', PASSE = 'identifica.passe', HORA = 36e5;
 
 // Uma linha por área. `para` diz quais papéis veem. Sem `ir`, a área ainda não existe e aparece em "Em breve".
+// `desenho` é o nome do template (área pronta) ou do símbolo (em breve) no fim de index.html.
 const AREAS = [
-  { nome: 'Removedor de fundo', texto: 'Tira o fundo e enquadra em 3x4 as fotos do crachá.', ir: 'removedor/', para: ['identificacao', 'gestor'] },
-  { nome: 'Gestão', texto: 'Autoriza e-mails, gera os links de acesso e mostra o histórico.', ir: '#gestao', para: ['gestor'] },
-  { nome: 'Agendamento', texto: 'Cadastro de veículo e reimpressão de crachá.' },
-  { nome: 'Entrada de veículo', texto: 'Pedido de liberação na portaria.' },
-  { nome: 'Avaliação', texto: 'Como foi o seu atendimento.' },
-  { nome: 'Reclamações', texto: 'Registro e acompanhamento.' },
+  { nome: 'Removedor de fundo', texto: 'Foto do crachá pronta, em 3x4.', desenho: 'd-removedor', ir: 'removedor/', para: ['identificacao', 'gestor'] },
+  { nome: 'Gestão', texto: 'Quem pode entrar e o histórico.', desenho: 'd-gestao', ir: '#gestao', para: ['gestor'] },
+  { nome: 'Agendamento', desenho: 'i-agenda' },
+  { nome: 'Entrada de veículo', desenho: 'i-veiculo' },
+  { nome: 'Avaliação', desenho: 'i-estrela' },
+  { nome: 'Reclamações', desenho: 'i-balao' },
 ];
 
 // ---------- quem está usando ----------
@@ -41,13 +42,13 @@ async function conferir() {
 // ---------- telas ----------
 
 let recado = '', ativando = false;
-const porta = (titulo, texto, ...lado) => criar('section', { className: 'porta' }, criar('div', {}, criar('h1', { textContent: titulo }), criar('p', { className: 'apoio', textContent: texto })), criar('div', {}, ...lado));
+const porta = (titulo, apoio, ...resto) => criar('section', { className: 'porta' }, criar('h1', { textContent: titulo }), ...(apoio ? [criar('p', { className: 'apoio' }, ...[apoio].flat())] : []), ...resto);
 
 function telaEntrar(email = '') {
   const f = formulario({ botao: 'Entrar', ocupado: 'Entrando', async enviar(d) { await entrar(d.email, d.senha); recado = ''; await conferir(); if (eu()) rota(); } },
     campo('E-mail', { name: 'email', type: 'email', autocomplete: 'username', inputMode: 'email', value: email }), campo('Senha', { name: 'senha', type: 'password', autocomplete: 'current-password' }));
   const aviso = criar('p', { className: 'recado', textContent: recado, hidden: !recado }); aviso.setAttribute('role', 'status');
-  mostrar('', porta('Serviços da Identificação', 'Entre com o e-mail autorizado pela gestão.', aviso, f, criar('p', { className: 'nota', textContent: 'Primeiro acesso ou senha esquecida? Peça um link à gestão.' })));
+  mostrar('', porta('Entre com seu e-mail', '', aviso, f, criar('p', { className: 'nota', textContent: 'Primeiro acesso ou senha esquecida? Peça um link à gestão.' })));
   if (matchMedia('(pointer: fine)').matches) f.elements[email ? 'senha' : 'email'].focus();
 }
 
@@ -63,16 +64,17 @@ async function telaAtivar(codigo) {
     try { esquecer('', eu()?.email === convite.email); await entrar(convite.email, senha); await conferir(); rota(); } catch { recado = 'Senha criada. Entre com ela.'; telaEntrar(convite.email); }
   } }, criar('input', { type: 'email', name: 'email', autocomplete: 'username', value: convite.email, hidden: true, readOnly: true }), campo('Senha', { name: 'senha', type: 'password', autocomplete: 'new-password' }),
   criar('p', { className: 'nota', textContent: 'Pelo menos 10 caracteres. Uma frase curta funciona bem: fácil de lembrar e difícil de adivinhar.' }));
-  const tela = porta('Crie a sua senha', '', f); tela.querySelector('.apoio').append('Acesso de ', criar('strong', { textContent: convite.nome }), criar('span', { className: 'email', textContent: convite.email })); mostrar('', tela); if (matchMedia('(pointer: fine)').matches) f.elements.senha.focus();
+  mostrar('', porta('Crie a sua senha', [criar('strong', { textContent: convite.nome }), convite.email], f)); if (matchMedia('(pointer: fine)').matches) f.elements.senha.focus();
 }
 
 function telaInicio() {
   const abertas = AREAS.filter(a => pode(a)), breve = AREAS.filter(a => !a.ir);
-  mostrar('', criar('section', { className: 'inicio' }, criar('h1', { textContent: 'Serviços da Identificação' }),
-    criar('ul', { className: 'caixas' }, ...abertas.map(a => criar('li', {}, criar('a', { href: a.ir }, criar('h2', { textContent: a.nome }), criar('p', { textContent: a.texto }))))),
+  mostrar('', criar('section', { className: 'inicio' }, criar('h1', { textContent: 'Do que você precisa?' }),
+    criar('ul', { className: 'caixas' }, ...abertas.map(a => criar('li', {}, criar('a', { href: a.ir }, criar('div', { className: 'desenho' }, $(a.desenho).content.cloneNode(true)), criar('div', {}, criar('h2', { textContent: a.nome }), criar('p', { textContent: a.texto })))))),
     criar('h2', { className: 'breve', textContent: 'Em breve' }),
-    criar('ul', { className: 'caixas futuras' }, ...breve.map(a => criar('li', {}, criar('h3', { textContent: a.nome }), criar('p', { textContent: a.texto }))))));
+    criar('ul', { className: 'futuras' }, ...breve.map(a => criar('li', {}, simbolo(a.desenho), criar('h3', { textContent: a.nome }))))));
 }
+function simbolo(id) { const [svg, uso] = ['svg', 'use'].map(t => document.createElementNS('http://www.w3.org/2000/svg', t)); uso.setAttribute('href', `#${id}`); svg.ariaHidden = 'true'; svg.append(uso); return svg; }
 
 async function telaGestao() { try { (await import('./gestao.js')).abrir({ eu: eu(), conferir }); } catch { semResposta('a gestão', telaGestao); } }
 
@@ -97,6 +99,12 @@ function rota() {
 
 $('sair').onclick = () => { esquecer(); history.replaceState(null, '', location.pathname); rota(); };
 $('versao').textContent = VERSAO;
+
+// Quem não quer movimento para o desenho, e a escolha fica valendo neste computador.
+const PARADA = 'identifica.parada', parar = sim => { document.documentElement.toggleAttribute('data-parada', sim); $('pausar').ariaLabel = sim ? 'Continuar a animação' : 'Pausar a animação'; };
+parar(!!localStorage.getItem(PARADA));
+$('pausar').onclick = () => { const sim = !localStorage.getItem(PARADA); sim ? localStorage.setItem(PARADA, 1) : localStorage.removeItem(PARADA); parar(sim); };
+
 $('abrir-privacidade').onclick = () => $('privacidade').showModal();
 $('fechar-privacidade').onclick = () => $('privacidade').close();
 // Clique fora fecha a janela, menos a que tem algo para copiar ou preencher.

@@ -2,16 +2,17 @@
 export const $ = id => document.getElementById(id);
 export const criar = (tag, props, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
 
+// A classe da primeira parte (porta, inicio ou gestao) também arruma a moldura em volta: veja data-tela em estilo.css.
 export function mostrar(titulo, ...partes) {
-  $('tela').replaceChildren(...partes); document.title = titulo ? `${titulo} | Identifica+` : 'Identifica+'; scrollTo(0, 0);
+  $('tela').replaceChildren(...partes); document.body.dataset.tela = partes[0].className; document.title = titulo ? `${titulo} | Identifica+` : 'Identifica+'; scrollTo(0, 0);
   const h = $('tela').querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
 }
 
 // O botão responde na hora, não aceita o segundo clique e volta ao normal no fim, dando certo ou não.
 export async function ocupar(botao, texto, tarefa) {
   if (botao.disabled) return;
-  const antes = botao.textContent; botao.style.minWidth = `${botao.offsetWidth}px`; botao.disabled = true; botao.textContent = texto;
-  try { return await tarefa(); } finally { botao.disabled = false; botao.textContent = antes; botao.style.minWidth = ''; }
+  const antes = botao.textContent; botao.style.minWidth = `${botao.offsetWidth}px`; botao.disabled = true; botao.ariaBusy = 'true'; botao.textContent = texto;
+  try { return await tarefa(); } finally { botao.disabled = false; botao.ariaBusy = null; botao.textContent = antes; botao.style.minWidth = ''; }
 }
 
 export function campo(nome, props) {
