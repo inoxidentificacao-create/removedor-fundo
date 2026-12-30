@@ -36,7 +36,12 @@
 
 ## Decisões
 
-- `motor/recorte.js` é a tradução fiel do código que gerou as 48 fotos aprovadas em 30/12/2026. Mudança ali exige comparar com aquelas fotos, que estão nos arquivos do projeto, não aqui.
+- `motor/recorte.js` nasceu do código que gerou as 48 fotos aprovadas em 30/12/2026. Mudança ali, em `borda.js` ou em `quadro.js` exige comparar com aquelas fotos, que estão nos arquivos do projeto, não aqui.
+- **Primeiro o quadro, depois o recorte**, a pedido: a pessoa enquadra vendo a foto inteira, autoriza, e só então o fundo sai. O programa nunca muda um quadro autorizado. O 3x4 é fixo, também a pedido.
+- O quadro é guardado em pontos da foto original. O recorte leva uma folga em volta dele (1,4 vez o tamanho do quadro); se o quadro sair dessa folga, a foto original volta e é preciso autorizar de novo (`cobre`, em `motor/quadro.js`).
+- A sugestão do quadro usa uma silhueta rápida (`motor/silhueta.js`), só para isso. Quem recorta é sempre o BEN3.
+- A máscara é feita na foto reduzida, mas as cores e os fios de cabelo vêm da foto com todos os pontos. `motor/borda.js` só afina o que o modelo já marcou como borda e só onde a cor do cabelo é diferente da do fundo.
+- O arquivo tem o tamanho que a foto permite, de 900 x 1200 a 1800 x 2400, sempre 3 x 4 cm. JPG com qualidade 1: abaixo disso, até em 0,98, o Chrome guarda só um quarto das cores e a borda do cabelo borra.
 - Um modelo só, BEN3 em 768 px, no processador (WASM). Em placa de vídeo não foi testado.
 - O service worker acrescenta os cabeçalhos COOP e COEP, que o GitHub Pages não envia. Sem eles o modelo usa um núcleo e demora perto de três vezes mais. `motor/`, `modelo/` e `terceiros/` não mudam de lugar: os computadores guardam os 255 MB por endereço.
 - A prévia e o arquivo final usam a mesma função, `desenhar` em `motor/desenho.js`.

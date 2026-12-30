@@ -1,12 +1,13 @@
 // Monta as pastas terceiros/, modelo/ e o arquivo motor/pesados.js a partir dos pacotes originais. A letra dos títulos é à parte: ferramentas/titulo.py.
 // Só é preciso rodar ao trocar de versão:
 //   npm install onnxruntime-web @mediapipe/tasks-vision pdfjs-dist libheif-js @fontsource/ibm-plex-sans   (fora deste repositório)
-//   node ferramentas/terceiros.mjs <node_modules> <modelo.onnx> <face_landmarker.task>
+//   node ferramentas/terceiros.mjs <node_modules> <modelo.onnx> <face_landmarker.task> <selfie_segmenter.tflite>
+//   os dois últimos vêm de storage.googleapis.com/mediapipe-models: face_landmarker/face_landmarker/float16/1 e image_segmenter/selfie_segmenter/float16/latest
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 
-const [pacotes, modelo, rosto] = process.argv.slice(2), raiz = path.join(import.meta.dirname, '..'), PARTE = 40_000_000; // o GitHub recusa arquivo acima de 100 MB
+const [pacotes, modelo, rosto, silhueta] = process.argv.slice(2), raiz = path.join(import.meta.dirname, '..'), PARTE = 40_000_000; // o GitHub recusa arquivo acima de 100 MB
 const gravar = (nome, dados) => { const f = path.join(raiz, nome); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, dados); return nome; };
 const copiar = (de, para) => gravar(para, fs.readFileSync(path.join(pacotes, de)));
 for (const p of ['terceiros/ort', 'terceiros/mediapipe', 'terceiros/plex', 'terceiros/pdfjs', 'terceiros/libheif', 'modelo']) fs.rmSync(path.join(raiz, p), { recursive: true, force: true });
@@ -27,7 +28,7 @@ gravar('terceiros/mediapipe/vision_bundle.mjs', '/* Modificado para o Removedor 
 const pesados = [
   copiar('onnxruntime-web/dist/ort-wasm-simd-threaded.wasm', 'terceiros/ort/ort-wasm-simd-threaded.wasm'),
   copiar('@mediapipe/tasks-vision/wasm/vision_wasm_module_internal.wasm', 'terceiros/mediapipe/vision_wasm_module_internal.wasm'),
-  gravar('modelo/face_landmarker.task', fs.readFileSync(rosto)),
+  gravar('modelo/face_landmarker.task', fs.readFileSync(rosto)), gravar('modelo/selfie_segmenter.tflite', fs.readFileSync(silhueta)),
   copiar('libheif-js/libheif-wasm/libheif-bundle.mjs', 'terceiros/libheif/libheif-bundle.mjs'),
   copiar('pdfjs-dist/legacy/build/pdf.min.mjs', 'terceiros/pdfjs/pdf.min.mjs'),
   copiar('pdfjs-dist/legacy/build/pdf.worker.min.mjs', 'terceiros/pdfjs/pdf.worker.min.mjs'),

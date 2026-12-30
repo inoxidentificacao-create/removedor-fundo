@@ -1,11 +1,14 @@
 // Acha os rostos e mede cada um: olhos, queixo, inclinação e o quanto está virado de lado. Roda dentro do computador.
 import { FaceLandmarker } from '../terceiros/mediapipe/vision_bundle.mjs';
+import fabrica from '../terceiros/mediapipe/vision_wasm_module_internal.js';
 import { endereco } from './pesados.js';
+
+// A biblioteca apaga esta referência cada vez que liga um detector. Aqui são dois, o do rosto e o da silhueta, então ela é posta de novo.
+export function mediapipe() { self.ModuleFactory = fabrica; return { wasmBinaryPath: endereco('terceiros/mediapipe/vision_wasm_module_internal.wasm') }; }
 
 let detector;
 export async function ligar() {
-  detector ??= FaceLandmarker.createFromOptions(
-    { wasmLoaderPath: new URL('../terceiros/mediapipe/vision_wasm_module_internal.js', import.meta.url).href, wasmBinaryPath: endereco('terceiros/mediapipe/vision_wasm_module_internal.wasm') },
+  detector ??= FaceLandmarker.createFromOptions(mediapipe(),
     { baseOptions: { modelAssetPath: endereco('modelo/face_landmarker.task'), delegate: 'CPU' }, runningMode: 'IMAGE', numFaces: 8, minFaceDetectionConfidence: 0.4, minFacePresenceConfidence: 0.4, outputFacialTransformationMatrixes: true });
   return detector;
 }

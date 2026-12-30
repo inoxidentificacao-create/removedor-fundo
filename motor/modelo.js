@@ -1,8 +1,9 @@
 // Segunda etapa: o modelo que separa a pessoa do fundo, e o recorte final. Roda fora da tela e usa vários núcleos quando o navegador deixa.
 import * as ort from '../terceiros/ort/ort.wasm.min.mjs';
 import { endereco, PARTES_DO_MODELO, PESADOS } from './pesados.js';
-import { redimensionar, recortar } from './recorte.js';
 import { prepararCamada, desenhar } from './desenho.js';
+import { redimensionar } from './filtros.js';
+import { recortar } from './recorte.js';
 
 const LADO = 768, MEDIA = [0.485, 0.456, 0.406], DESVIO = [0.229, 0.224, 0.225];
 export const nucleos = () => { const n = navigator.hardwareConcurrency || 1; return !self.crossOriginIsolated ? 1 : n <= 4 ? n : Math.min(8, Math.ceil(n / 2)); };
@@ -23,12 +24,12 @@ async function separar(rgba, w, h) {
   return redimensionar(saida.data, LADO, LADO, w, h, { cubico: true });
 }
 
-async function tratar({ rgba, w, h, foto, rosto }) {
-  const t0 = performance.now(), mascara = await separar(rgba, w, h), t1 = performance.now(), r = recortar({ rgba, mascara, w, h, foto, rosto });
-  const tela = new OffscreenCanvas(w, h); tela.getContext('2d').putImageData(new ImageData(r.camada, w, h), 0, 0);
-  const camada = await tela.convertToBlob({ type: 'image/png' }), mini = new OffscreenCanvas(450, 600), { lados, faixa, giro, topoCortado, colada } = r;
-  desenhar(mini.getContext('2d', { willReadFrequently: true }), prepararCamada(tela, lados, faixa), { matriz: r.posicao, giro, brilho: 1 });
-  return { camada, lados, faixa, matriz: r.posicao, giro, topoCortado, colada, depois: await mini.convertToBlob({ type: 'image/webp', quality: 0.9 }), tempos: { modelo: t1 - t0, recorte: performance.now() - t1 } };
+async function tratar({ rgba, w, h, foto, rosto, quadro, grande, lugar, ajuste }) {
+  const t0 = performance.now(), mascara = await separar(rgba, w, h), t1 = performance.now(), { camada, lados, faixa, w: W, h: H } = recortar({ rgba, mascara, w, h, foto, rosto, quadro, grande });
+  const tela = new OffscreenCanvas(W, H), mini = new OffscreenCanvas(450, 600); tela.getContext('2d').putImageData(new ImageData(camada, W, H), 0, 0);
+  desenhar(mini.getContext('2d', { willReadFrequently: true }), prepararCamada(tela, lugar, lados, faixa), ajuste);
+  const [imagem, noQuadro] = await Promise.all([tela.convertToBlob({ type: 'image/png' }), mini.convertToBlob({ type: 'image/webp', quality: 0.9 })]);
+  return { camada: { imagem, lugar, lados, faixa }, noQuadro, tempos: { modelo: t1 - t0, recorte: performance.now() - t1 } };
 }
 
 let fila = Promise.resolve();

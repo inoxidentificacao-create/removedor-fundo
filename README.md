@@ -18,9 +18,11 @@ Tira o fundo de fotos para crachá e enquadra em 3x4, uma ou várias de uma vez.
 
 1. Use no Chrome ou no Edge. Na primeira vez o programa baixa cerca de 255 MB; depois abre até sem internet.
 2. Escolha as fotos ou arraste para a janela. Aceita JPG, PNG, WEBP, HEIC e PDF (primeira página).
-3. Confira os selos. **Pronta** pode baixar, **Revisar** merece um olhar, **Pedir outra** dificilmente fica boa.
-4. Em **Ajustar** dá para mover, aproximar, girar e clarear. **Aprovar** passa para a próxima que falta conferir.
-5. Escolha fundo branco (JPG) ou transparente (PNG) e baixe uma foto ou todas (ZIP). O arquivo sai com 900 x 1200 pontos e entra em outros programas com 3 x 4 cm.
+3. **Confira o quadro.** O programa sugere o enquadramento e mostra a foto inteira em volta dele. Clique na foto para mover, aproximar, afastar, girar ou clarear.
+4. **Autorize.** Nada é removido antes disso: "Remover o fundo" vale para a foto aberta ou para todas de uma vez.
+5. Confira os selos. **Pronta** pode baixar, **Revisar** merece um olhar, **Pedir outra** dificilmente fica boa. **Aprovar** passa para a próxima que falta conferir.
+6. Em **Ajustar** ainda dá para mudar o quadro depois. Se ele passar da parte já recortada, a foto original volta e o programa pede uma nova autorização.
+7. Escolha fundo branco (JPG) ou transparente (PNG) e baixe uma foto ou todas (ZIP). O arquivo guarda os pontos que a foto tem dentro do quadro, de 900 x 1200 a 1800 x 2400, e entra em outros programas sempre com 3 x 4 cm.
 
 As fotos ficam só na memória da janela. Ao fechar, somem.
 
@@ -39,9 +41,9 @@ index.html, app.js      capa animada, entrada, ativação do acesso e caixinhas 
 gestao.js               quem pode entrar, links e histórico
 banco.js, tela.js       conversa com o banco de dados e peças de tela
 estilo.css              cores, botões, campos, janelas e o movimento da capa, para todas as telas
-removedor/              removedor de fundo: tela, fila de fotos e janela de ajuste
-motor/                  contas do recorte, rosto, modelo, leitura e gravação de arquivos
-modelo/                 modelo dividido em partes, por causa do limite de tamanho do GitHub
+removedor/              removedor de fundo: tela, fila de fotos e janela de enquadrar
+motor/                  rosto e silhueta (quadro sugerido), modelo, contas do recorte e da borda, leitura e gravação de arquivos
+modelo/                 o modelo do recorte, dividido em partes por causa do limite de tamanho do GitHub, e os dois pequenos do quadro
 icones/, marcas/        ícone do app e os logos da Aperam e da GSPA
 terceiros/, licencas/, ferramentas/   bibliotecas, letras, licenças e os scripts que as montam
 sw.js                   abre sem internet e aplica as travas de rede de cada tela

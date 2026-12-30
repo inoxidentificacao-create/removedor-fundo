@@ -6,77 +6,16 @@
 //   rosto   { olhos: [x, y], queixo: [x, y], distOlhos, giro } em pixels da região recortada; null quando nenhum rosto foi achado
 //   foto    { x, y, largura, altura }: canto da região dentro da foto e tamanho da foto inteira, para saber quais lados são o limite dela
 //   matriz  [a, b, c, d, e, f], a mesma ordem do canvas: x' = a·x + c·y + e   y' = b·x + d·y + f
-export const SAIDA = { largura: 900, altura: 1200 };
+import { afinar, medirBorda } from './borda.js';
+import { media, redimensionar, suavizar } from './filtros.js';
+
+export const SAIDA = { largura: 900, altura: 1200 }; // medida de referência do quadro; o arquivo pode sair maior
 
 const limitar = (v, min, max) => v < min ? min : v > max ? max : v;
-const refletir = (i, n) => { if (n === 1) return 0; const p = 2 * (n - 1); i = ((i % p) + p) % p; return i < n ? i : p - i; };
 export const aplicar = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
 export const juntar = (p, q) => [p[0] * q[0] + p[2] * q[1], p[1] * q[0] + p[3] * q[1], p[0] * q[2] + p[2] * q[3], p[1] * q[2] + p[3] * q[3], ...aplicar(p, q[4], q[5])];
 export function inverter([a, b, c, d, e, f]) { const k = a * d - b * c; return [d / k, -b / k, -c / k, a / k, (c * f - d * e) / k, (b * e - a * f) / k]; }
 export function girarEm(x, y, graus) { const t = graus * Math.PI / 180, c = Math.cos(t), s = Math.sin(t); return [c, -s, s, c, x - c * x - s * y, y + s * x - c * y]; }
-
-// ---------- tamanho e suavização ----------
-
-function pesos(de, para, cubico) {
-  const escala = de / para, largo = Math.max(1, escala), alcance = (cubico ? 2 : 1) * largo, n = Math.ceil(alcance) * 2 + 1;
-  const inicio = new Int32Array(para), fim = new Int32Array(para), p = new Float32Array(para * n);
-  const curva = cubico ? x => x < 1 ? (1.5 * x - 2.5) * x * x + 1 : x < 2 ? ((2.5 - 0.5 * x) * x - 4) * x + 2 : 0 : x => Math.max(0, 1 - x);
-  for (let i = 0; i < para; i++) {
-    const c = (i + 0.5) * escala, a = Math.max(0, Math.trunc(c - alcance + 0.5)), b = Math.min(de, Math.trunc(c + alcance + 0.5));
-    let soma = 0;
-    for (let x = a; x < b; x++) soma += p[i * n + x - a] = curva(Math.abs((x + 0.5 - c) / largo));
-    for (let x = a; x < b; x++) p[i * n + x - a] /= soma;
-    inicio[i] = a; fim[i] = b;
-  }
-  return { inicio, fim, p, n };
-}
-
-// Muda o tamanho de um canal da imagem levando em conta todos os pixels de origem (reduzir não cria serrilhado).
-export function redimensionar(dados, w, h, W, H, { passo = 1, canal = 0, cubico = false } = {}) {
-  const px = pesos(w, W, cubico), py = pesos(h, H, cubico), meio = new Float32Array(W * h), saida = new Float32Array(W * H);
-  for (let y = 0; y < h; y++) for (let x = 0; x < W; x++) {
-    const a = px.inicio[x], b = px.fim[x], k = x * px.n - a; let s = 0;
-    for (let i = a, j = (y * w + a) * passo + canal; i < b; i++, j += passo) s += dados[j] * px.p[k + i];
-    meio[y * W + x] = s;
-  }
-  for (let y = 0; y < H; y++) for (let i = py.inicio[y], k = y * py.n - i; i < py.fim[y]; i++) {
-    const p = py.p[k + i];
-    for (let x = 0, de = i * W, para = y * W; x < W; x++) saida[para + x] += meio[de + x] * p;
-  }
-  return saida;
-}
-
-function suavizar(alfa, w, h, sigma) {
-  const r = Math.round(sigma * 8 + 1) >> 1, k = new Float32Array(2 * r + 1), meio = new Float32Array(w * h), saida = new Float32Array(w * h), linha = new Float32Array(w + 2 * r);
-  let soma = 0;
-  for (let i = -r; i <= r; i++) soma += k[i + r] = Math.exp(-i * i / (2 * sigma * sigma));
-  for (let i = 0; i < k.length; i++) k[i] /= soma;
-  for (let y = 0; y < h; y++) {
-    for (let x = -r; x < w + r; x++) linha[x + r] = alfa[y * w + (x < 0 || x >= w ? refletir(x, w) : x)];
-    for (let x = 0; x < w; x++) { let s = 0; for (let i = 0; i < k.length; i++) s += linha[x + i] * k[i]; meio[y * w + x] = s; }
-  }
-  for (let y = 0; y < h; y++) for (let i = -r; i <= r; i++) {
-    const de = refletir(y + i, h) * w, p = k[i + r];
-    for (let x = 0, para = y * w; x < w; x++) saida[para + x] += meio[de + x] * p;
-  }
-  return saida;
-}
-
-// Média numa janela quadrada de raio r, com soma corrente: o custo não cresce com o tamanho da janela.
-function media(v, w, h, r, saida, meio) {
-  const n = 1 / (2 * r + 1), soma = new Float64Array(w), entra = new Int32Array(w), sai = new Int32Array(w);
-  for (let x = 0; x < w; x++) { entra[x] = refletir(x + r + 1, w); sai[x] = refletir(x - r, w); }
-  for (let y = 0; y < h; y++) {
-    const o = y * w; let s = 0;
-    for (let i = -r; i <= r; i++) s += v[o + refletir(i, w)];
-    for (let x = 0; x < w; x++) { meio[o + x] = s * n; s += v[o + entra[x]] - v[o + sai[x]]; }
-  }
-  for (let i = -r; i <= r; i++) for (let x = 0, o = refletir(i, h) * w; x < w; x++) soma[x] += meio[o + x];
-  for (let y = 0; y < h; y++) {
-    const o = y * w, a = refletir(y + r + 1, h) * w, b = refletir(y - r, h) * w;
-    for (let x = 0; x < w; x++) { saida[o + x] = soma[x] * n; soma[x] += meio[a + x] - meio[b + x]; }
-  }
-}
 
 // ---------- máscara ----------
 
@@ -350,27 +289,48 @@ const paraSaida = ([x0, y0, , y1]) => { const s = SAIDA.altura / (y1 - y0); retu
 
 // ---------- tudo junto ----------
 
-export function recortar({ rgba, mascara, w, h, foto, rosto }) {
+const ladosDaFoto = (w, h, foto) => ({ esquerda: foto.x <= 1, topo: foto.y <= 1, direita: foto.x + w >= foto.largura - 1, base: foto.y + h >= foto.altura - 1 });
+const larguraDaFaixa = (w, h) => Math.max(4, Math.trunc(0.008 * Math.max(w, h)));
+
+// Quadro sugerido antes de remover o fundo, a partir de uma silhueta rápida da pessoa. A conta é a mesma das fotos aprovadas.
+export function sugerir(silhueta, w, h, rosto, foto) {
+  const { matriz, giro, topoCortado, colada } = posicionar(manterPessoa(silhueta, w, h, rosto).alfa, w, h, rosto, foto, ladosDaFoto(w, h, foto), larguraDaFaixa(w, h));
+  return { matriz, giro, topoCortado, colada };
+}
+
+// Recorta a pessoa no quadro que a pessoa que usa o app já autorizou: aqui o quadro não muda mais.
+// "grande" é a mesma região com todos os pontos da foto. A máscara é feita na região reduzida; as cores e os fios vêm da grande.
+export function recortar({ rgba, mascara, w, h, foto, rosto, quadro, grande = { rgba, w, h } }) {
   const maior = Math.max(w, h), { alfa: solta, removido } = manterPessoa(suavizar(mascara, w, h, Math.max(0.6, 1.1 * maior / 1024)), w, h, rosto);
   for (let i = 0; i < solta.length; i++) solta[i] = limitar((solta[i] - 0.04) / 0.92, 0, 1);
-  const alfa = preencherMiolo(solta, w, h, rosto ? rosto.distOlhos : maior / 8), cor = corDaPessoa(rgba, alfa, w, h);
-  const lados = { esquerda: foto.x <= 1, topo: foto.y <= 1, direita: foto.x + w >= foto.largura - 1, base: foto.y + h >= foto.altura - 1 }, faixa = Math.max(4, Math.trunc(0.008 * maior));
-  const p = posicionar(alfa, w, h, rosto, foto, lados, faixa);
-  tirarSobra(alfa, w, h, p, rosto);
-  const camada = new Uint8ClampedArray(4 * w * h);
-  for (let i = 0; i < alfa.length; i++) if (alfa[i] > 0) { camada[4 * i] = cor[3 * i]; camada[4 * i + 1] = cor[3 * i + 1]; camada[4 * i + 2] = cor[3 * i + 2]; camada[4 * i + 3] = alfa[i] * 255; }
-  return { camada, posicao: p.matriz, giro: p.giro, topoCortado: p.topoCortado, colada: p.colada, removido, lados, faixa };
+  const crua = preencherMiolo(solta, w, h, rosto ? rosto.distOlhos : maior / 8), guia = medirBorda(rgba, crua, w, h), alfa = afinar(rgba, crua, w, h, guia), cor = corDaPessoa(rgba, alfa, w, h);
+  const lados = ladosDaFoto(w, h, foto), faixa = larguraDaFaixa(w, h), sobra = acharSobra(quadro.giro ? apagarBorda(crua, w, h, lados, faixa) : crua, w, h, quadro.matriz, rosto);
+  const { w: W, h: H } = grande, fina = W === w && H === h ? alfa : afinar(grande.rgba, redimensionar(crua, w, h, W, H), W, H, guia), camada = new Uint8ClampedArray(4 * W * H);
+  for (let y = 0; y < H; y++) {
+    const v = Math.max(0, (y + 0.5) * h / H - 0.5), y0 = Math.trunc(v), q = v - y0, abaixo = y0 < h - 1 ? w : 0;
+    for (let x = 0; x < W; x++) {
+      const o = y * W + x, a = fina[o];
+      if (!(a > 0) || sobra[Math.trunc((y + 0.5) * h / H) * w + Math.trunc((x + 0.5) * w / W)]) continue;
+      const j = 4 * o; camada[j + 3] = a * 255;
+      if (a >= 1) { camada[j] = grande.rgba[j]; camada[j + 1] = grande.rgba[j + 1]; camada[j + 2] = grande.rgba[j + 2]; continue; }
+      const u = Math.max(0, (x + 0.5) * w / W - 0.5), x0 = Math.trunc(u), p = u - x0, lado = x0 < w - 1 ? 1 : 0, i = y0 * w + x0, k = i + abaixo;
+      const entre = (m, passo, c) => (m[passo * i + c] * (1 - p) + m[passo * (i + lado) + c] * p) * (1 - q) + (m[passo * k + c] * (1 - p) + m[passo * (k + lado) + c] * p) * q;
+      for (let c = 0; c < 3; c++) camada[j + c] = entre(cor, 3, c) + a * (grande.rgba[j + c] - entre(rgba, 4, c));
+    }
+  }
+  return { camada, w: W, h: H, removido, lados, faixa: faixa * W / w };
 }
 
 // Dentro do quadro pode aparecer algo que só estava ligado à pessoa por fora dele, como o ombro de quem estava ao lado.
-function tirarSobra(alfa, w, h, p, rosto) {
-  const { largura: W, altura: H } = SAIDA, m = p.matriz, visto = projetar(p.alfa, w, h, m, W, H), esc = Math.hypot(m[0], m[1]);
-  const fica = manterPessoa(visto, W, H, rosto && { olhos: aplicar(m, ...rosto.olhos), distOlhos: rosto.distOlhos * esc }).alfa;
+// A conta usa a máscara crua: na borda fina um cacho pode ficar solto da cabeça por um triz, e ele não é sobra.
+function acharSobra(alfa, w, h, m, rosto) {
+  const { largura: W, altura: H } = SAIDA, visto = projetar(alfa, w, h, m, W, H).map(a => Math.max(a, 1e-6)), sobra = new Uint8Array(w * h);
+  const fica = manterPessoa(visto, W, H, rosto && { olhos: aplicar(m, ...rosto.olhos), distOlhos: rosto.distOlhos * Math.hypot(m[0], m[1]) }).alfa; // zero só no que está longe da pessoa
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const i = y * w + x; if (!alfa[i]) continue;
     const X = Math.floor(m[0] * (x + 0.5) + m[2] * (y + 0.5) + m[4]), Y = Math.floor(m[1] * (x + 0.5) + m[3] * (y + 0.5) + m[5]);
-    if (X >= 0 && Y >= 0 && X < W && Y < H && visto[Y * W + X] > 0 && !fica[Y * W + X]) alfa[i] = 0;
+    if (X >= 0 && Y >= 0 && X < W && Y < H && !fica[Y * W + X]) sobra[y * w + x] = 1;
   }
+  return sobra;
 }
 
 // Brilho escolhido à mão: clareia a pessoa como num editor de fotos e segura os tons claros para não estourar.

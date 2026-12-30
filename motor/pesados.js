@@ -3,6 +3,7 @@ export const PESADOS = {
   'terceiros/ort/ort-wasm-simd-threaded.wasm': [14848852, '4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d'],
   'terceiros/mediapipe/vision_wasm_module_internal.wasm': [13793942, '9551169cf8ba633aef26ce709ec4fc9084540b119706440f66ce8f967418cf1a'],
   'modelo/face_landmarker.task': [3758596, '64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff'],
+  'modelo/selfie_segmenter.tflite': [249537, '191ac9529ae506ee0beefa6b2c945a172dab9d07d1e802a290a4e4038226658b'],
   'terceiros/libheif/libheif-bundle.mjs': [2035181, '14edb3c35672a4d535e53ec0335863d83f206fe7ed32ce10fdd73c397ab5fec0'],
   'terceiros/pdfjs/pdf.min.mjs': [537769, '522ad2c83bc8a0010e7f0cc60d0892b77c8d2bf2c9702dc12288311d94270f42'],
   'terceiros/pdfjs/pdf.worker.min.mjs': [1327591, 'b4c8353ded0d88d2e2009574a29eb4e0c3ff7e942ecdf51ef5f71566a9667f31'],

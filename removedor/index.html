@@ -68,13 +68,16 @@
   </div>
 
   <section id="trabalho" hidden>
-    <div class="barra">
+    <h1 class="oculto">Fotos para o crachá</h1>
+    <div class="barra" id="barra">
+      <p id="recado">Confira o quadro de cada foto antes de remover o fundo. Clique na foto para mudar.</p>
       <div class="abas" id="abas" role="tablist" aria-label="Mostrar"></div>
       <fieldset class="fundo"><legend>Fundo</legend>
         <label><input type="radio" name="fundo" value="branco" checked><span>Branco</span></label>
         <label><input type="radio" name="fundo" value="transparente"><span>Transparente</span></label>
       </fieldset>
-      <div class="lote"><button class="texto" id="limpar">Limpar</button><button class="contorno" data-escolher>Adicionar</button><button class="principal" id="baixar-todas" disabled>Baixar</button></div>
+      <div class="lote"><button class="texto" id="limpar">Limpar</button><button class="contorno" data-escolher>Adicionar</button><button id="baixar-todas" disabled>Baixar</button></div>
+      <button class="principal" id="remover-fundo" disabled>Remover o fundo</button>
     </div>
     <div role="tabpanel" aria-label="Fotos"><ul class="grade" id="grade"></ul><p class="vazio" id="vazio" hidden></p></div>
   </section>
@@ -86,16 +89,18 @@
 <input type="file" id="arquivos" multiple accept="image/*,.heic,.heif,.pdf,application/pdf" hidden>
 
 <dialog class="ajustar" id="ajustar" aria-modal="true" aria-labelledby="ajustar-nome">
-  <div class="palco"><canvas width="900" height="1200" tabindex="0" aria-label="Foto no quadro 3x4. Arraste para posicionar ou use as setas do teclado."></canvas><i class="guia" aria-hidden="true"></i></div>
+  <div class="palco"><canvas tabindex="0" aria-label="Foto no quadro 3x4. Arraste para posicionar ou use as setas do teclado."></canvas><div class="quadro" aria-hidden="true"></div></div>
   <div class="painel">
     <div class="painel-topo"><h2 id="ajustar-nome"></h2><button class="texto" id="ajustar-fechar">Fechar</button></div>
     <p class="selo" id="ajustar-selo"></p>
-    <img class="original" id="ajustar-original" alt="">
+    <p class="nota">Arraste a foto para posicionar. <span>A roda do mouse aproxima e afasta.</span></p>
     <div class="regua"><label for="zoom">Zoom</label><output for="zoom"></output><input type="range" id="zoom" min="50" max="250" step="1"></div>
     <div class="regua"><label for="giro">Giro</label><output for="giro"></output><input type="range" id="giro" min="-20" max="20" step="0.5"></div>
     <div class="regua"><label for="brilho">Brilho</label><output for="brilho"></output><input type="range" id="brilho" min="60" max="250" step="5"></div>
     <button class="texto" id="ajustar-voltar">Voltar ao automático</button>
-    <div class="painel-pe"><button class="texto" id="ajustar-anterior">Anterior</button><button class="texto" id="ajustar-proxima">Próxima</button><button class="principal" id="ajustar-aprovar">Aprovar</button></div>
+    <img class="original" id="ajustar-original" alt="">
+    <div class="vizinhas"><button class="texto" id="ajustar-anterior">Anterior</button><span id="ajustar-posicao"></span><button class="texto" id="ajustar-proxima">Próxima</button></div>
+    <button class="principal" id="ajustar-aprovar">Remover o fundo</button>
   </div>
 </dialog>
 
