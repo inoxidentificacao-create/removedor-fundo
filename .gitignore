@@ -1,0 +1,7 @@
+# Este repositório é público: nenhuma foto de candidato pode entrar aqui.
+*.jpg
+*.jpeg
+*.heic
+*.pdf
+*.zip
+node_modules/
