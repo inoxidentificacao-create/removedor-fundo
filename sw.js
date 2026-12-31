@@ -1,6 +1,6 @@
 // Faz o Identifica+ abrir sem internet e acrescenta os cabeçalhos que o GitHub Pages não envia.
 // A trava de rede muda por tela: a inicial só fala com o banco de dados; o removedor não fala com ninguém, então nenhuma foto tem como sair.
-const VERSAO = '2.3.0', CASCA = 'identifica-' + VERSAO, PESADOS = 'removedor-pesados';
+const VERSAO = '2.3.1', CASCA = 'identifica-' + VERSAO, PESADOS = 'removedor-pesados';
 const INICIO = [
   './', 'estilo.css', 'app.js', 'banco.js', 'tela.js', 'gestao.js', 'manifest.webmanifest', 'icones/icone.svg', 'icones/icone-192.png', 'icones/icone-512.png', 'marcas/aperam.webp', 'marcas/gspa.webp',
   'terceiros/titulo/identifica-titulo.woff2', 'terceiros/plex/ibm-plex-sans-400.woff2', 'terceiros/plex/ibm-plex-sans-500.woff2', 'terceiros/plex/ibm-plex-sans-600.woff2',

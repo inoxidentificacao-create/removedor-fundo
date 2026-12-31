@@ -22,8 +22,9 @@ const recorte = (p, nome) => item(p, nome).getByRole('img', { name: /^Recorte de
 // O que está no quadro da janela, reduzido a 9 x 12 pontos: serve para saber se a imagem mudou, e quanto.
 const noPalco = p => p.evaluate(async () => {
   for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
-  const c = document.querySelector('#ajustar canvas'), q = document.querySelector('.quadro'), r = c.width / c.clientWidth, m = new OffscreenCanvas(9, 12), g = m.getContext('2d'); g.imageSmoothingQuality = 'high';
-  g.drawImage(c, q.offsetLeft * r, q.offsetTop * r, q.offsetWidth * r, q.offsetHeight * r, 0, 0, 9, 12); return [...g.getImageData(0, 0, 9, 12).data];
+  const c = document.querySelector('#ajustar canvas'), q = document.querySelector('.quadro'), r = c.width / c.clientWidth, dentro = new OffscreenCanvas(Math.floor(q.offsetWidth * r) || 1, Math.floor(q.offsetHeight * r) || 1), m = new OffscreenCanvas(9, 12), g = m.getContext('2d'); g.imageSmoothingQuality = 'high';
+  dentro.getContext('2d').drawImage(c, -Math.ceil(q.offsetLeft * r), -Math.ceil(q.offsetTop * r)); // copia o quadro antes de reduzir: a redução direta mistura no canto um pouco da foto em volta, e um fundo escuro reprovava um recorte perfeito
+  g.drawImage(dentro, 0, 0, 9, 12); return [...g.getImageData(0, 0, 9, 12).data];
 });
 const diferenca = (a, b) => a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / a.length, desenhada = async p => { for (let i = 0; i < 100; i++) { const v = await noPalco(p); if (v.some(x => x)) return v; await p.waitForTimeout(50); } throw new Error('a janela ficou sem foto'); };
 const cantoBranco = v => [0, 1, 2].every(c => v[c] > 250); // canto de cima do quadro: branco só depois que o fundo sai
