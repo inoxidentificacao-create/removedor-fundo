@@ -91,7 +91,7 @@ body:has(#inicio:not([hidden])) .topo::after { display: none; }
 
 /* barra de situação */
 .rodape { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 16px; min-height: 48px; padding-inline: var(--margem); background: #fff; color: var(--apoio); }
-.rodape .texto, #atualizar { color: var(--roxo); font-weight: 500; }
+.rodape .texto { color: var(--roxo); font-weight: 500; }
 .fio { position: absolute; inset: 0 0 auto; height: 3px; background: var(--linha); overflow: hidden; }
 .fio i { display: block; height: 3px; width: 100%; background: var(--fita); transform: scaleX(0); transform-origin: 0 0; transition: transform 240ms linear; }
 

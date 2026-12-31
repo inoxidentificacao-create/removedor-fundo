@@ -12,6 +12,12 @@ Abrir: https://inoxidentificacao-create.github.io/removedor-fundo/
 
 Remover alguém em **Gestão** corta o acesso na hora e apaga a conta.
 
+## Versão nova
+
+Quando sai uma versão nova, uma faixa no alto da tela avisa: "Você está vendo uma versão anterior do Identifica+." Clique em **Atualizar** e a tela volta na nova em cerca de um segundo. O programa procura novidade ao abrir e, com a janela à vista, a cada 10 minutos.
+
+Com fotos no removedor, ele pergunta antes, porque elas somem da tela ao atualizar. Sem o clique, a versão nova entra quando todas as janelas do Identifica+ forem fechadas.
+
 ## Removedor de fundo
 
 Tira o fundo de fotos para crachá e enquadra em 3x4, uma ou várias de uma vez. Funciona dentro do navegador: **nenhuma foto é enviada pela internet**.
@@ -40,6 +46,7 @@ Não há etapa de montagem: o que está no repositório é o que vai ao ar. As r
 index.html, app.js      capa animada, entrada, ativação do acesso e caixinhas (a lista AREAS)
 gestao.js               quem pode entrar, links e histórico
 banco.js, tela.js       conversa com o banco de dados e peças de tela
+versao.js               aviso de versão nova e o botão Atualizar, em todas as telas
 estilo.css              cores, botões, campos, janelas e o movimento da capa, para todas as telas
 removedor/              removedor de fundo: tela, fila de fotos e janela de enquadrar
 motor/                  rosto e silhueta (quadro sugerido), modelo, contas do recorte e da borda, leitura e gravação de arquivos
@@ -48,5 +55,6 @@ icones/, marcas/        ícone do app e os logos da Aperam e da GSPA
 terceiros/, licencas/, ferramentas/   bibliotecas, letras, licenças e os scripts que as montam
 sw.js                   abre sem internet e aplica as travas de rede de cada tela
 testes/                 node --test "testes/*.test.mjs"
+                        node testes/versao.cjs
                         node testes/navegador.cjs <endereço> <pasta de fotos fora do repositório>
 ```

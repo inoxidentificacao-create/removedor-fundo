@@ -12,12 +12,12 @@
   --tinta: #260B2D; --apoio: #616365; --linha: #E3E1DC; --claro: #F7F6F5;
   --pronta: #3A7C00; --revisar: #896300; --outra: #CD202C;
   --fita: linear-gradient(90deg, var(--roxo), var(--meio) 48%, var(--laranja));
-  --margem: max(24px, calc((100vw - 1100px) / 2)); --suave: 200ms ease-out; --chegar: cubic-bezier(.2, .8, .2, 1);
+  --margem: max(24px, calc((100vw - 1100px) / 2)); --suave: 200ms ease-out; --chegar: cubic-bezier(.2, .8, .2, 1); --faixa: 0px;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
-body { min-height: 100dvh; display: grid; grid-template: auto 1fr auto / minmax(0, 1fr); font: 400 16px/1.5 Plex, 'Segoe UI', system-ui, sans-serif; color: var(--tinta); background: #fff; font-variant-numeric: tabular-nums; }
+body { min-height: 100dvh; display: grid; grid-template: auto auto 1fr auto / minmax(0, 1fr); font: 400 16px/1.5 Plex, 'Segoe UI', system-ui, sans-serif; color: var(--tinta); background: #fff; font-variant-numeric: tabular-nums; }
 h1, h2, h3 { font-weight: 600; text-wrap: balance; }
 h1, h2, .marca, .nome { font-family: Titulo, 'Segoe UI', system-ui, sans-serif; letter-spacing: -.02em; word-spacing: .09em; }
 h1 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; }
@@ -47,6 +47,16 @@ button:disabled { opacity: .45; cursor: default; }
 a.principal { display: inline-grid; place-items: center; min-height: 40px; border-radius: 10px; text-decoration: none; transition: scale 120ms ease-out; }
 .perigo { padding: 0 22px; background: var(--outra); color: #fff; font-weight: 500; }
 .perigo:hover:not(:disabled) { background: #A31923; }
+
+/* ---------- aviso de versão nova ---------- */
+/* Fica vazia e sem altura no alto de todas as telas até versao.js ter o que dizer. Abre devagar, para nada pular debaixo do mouse. */
+.faixa { display: grid; grid-template-rows: 0fr; color: #fff; background: var(--escuro); transition: grid-template-rows 360ms var(--chegar); }
+.faixa:not(:empty) { grid-template-rows: 1fr; } body:has(.faixa:not(:empty)) { --faixa: 52px; }
+.faixa div { display: flex; align-items: center; justify-content: center; gap: 20px; min-height: 0; overflow: hidden; padding-inline: 16px; animation: surgir 360ms ease-out; }
+.faixa p { line-height: 1.3; text-wrap: balance; }
+.faixa button { flex: none; margin-block: 6px; padding: 0 20px; color: var(--roxo); background: #fff; font-weight: 600; }
+.faixa button:hover:not(:disabled) { background: #FCEBE2; }
+.faixa button:focus-visible { outline-color: #fff; outline-offset: 2px; }
 
 /* ---------- topo, logos e rodapé ---------- */
 /* Os logos são os arquivos oficiais, sempre sobre branco: o da GSPA no canto esquerdo, com o nome da gerência, e o da Aperam no direito. */
@@ -174,14 +184,15 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
 [data-tela=porta] .marca, [data-tela=inicio] :is(.marca, #inicio) { display: none; }
 
 /* entrada: capa de um lado, formulário do outro */
-[data-tela=porta] { grid-template: 'topo topo' auto 'capa tela' 1fr 'capa pe' auto / minmax(0, 1.42fr) minmax(420px, 1fr); }
+[data-tela=porta] { grid-template: 'faixa faixa' auto 'topo topo' auto 'capa tela' 1fr 'capa pe' auto / minmax(0, 1.42fr) minmax(420px, 1fr); }
+[data-tela=porta] .faixa { grid-area: faixa; }
 [data-tela=porta] > header { display: contents; }
 [data-tela=porta] .topo { grid-area: topo; }
 [data-tela=porta] .capa { grid-area: capa; --luz: 95% 76% at 56% 84%; --lado: clamp(32px, 4.6vw, 88px); }
 [data-tela=porta] .lema { padding: clamp(32px, 7vh, 80px) var(--lado); }
 [data-tela=porta] .nome { font-size: clamp(56px, 6.2vw, 108px); }
 [data-tela=porta] .palavras { gap: 8px 28px; margin-top: clamp(16px, 2.4vh, 28px); font-size: clamp(18px, 1.5vw, 24px); }
-[data-tela=porta] .cena { left: 0; width: 100%; max-height: calc(100dvh - 292px); }
+[data-tela=porta] .cena { left: 0; width: 100%; max-height: calc(100dvh - 292px - var(--faixa)); }
 [data-tela=porta] main { grid-area: tela; display: grid; align-items: center; }
 .porta { width: min(100%, 504px); margin-inline: auto; padding: clamp(24px, 5vh, 48px) 48px; }
 .porta h1 { font-size: clamp(26px, 2.2vw, 32px); }
@@ -275,12 +286,12 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
   [data-tela=porta] .nome { font-size: clamp(30px, 5.4vw, 46px); }
   [data-tela=porta] .palavras { gap: 4px 14px; margin-top: 10px; font-size: clamp(13px, 1.9vw, 16px); }
   /* o formulário é mais alto que a janela: a cena para no fim da parte visível e o balcão continua até embaixo */
-  [data-tela=porta] .cena { bottom: auto; top: max(112px, 100dvh - 60px - 17.45vw); max-height: none; }
+  [data-tela=porta] .cena { bottom: auto; top: max(112px, 100dvh - 60px - var(--faixa) - 17.45vw); max-height: none; }
   .porta { padding: 24px; }
   [data-tela=porta] .pe { padding: 8px 24px 16px; }
 }
 @media (max-width: 899px) and (orientation: portrait), (max-width: 559px) {
-  [data-tela=porta] { grid-template: 'topo' auto 'capa' auto 'tela' 1fr 'pe' auto / minmax(0, 1fr); }
+  [data-tela=porta] { grid-template: 'faixa' auto 'topo' auto 'capa' auto 'tela' 1fr 'pe' auto / minmax(0, 1fr); }
   .porta { padding: 32px 24px 24px; }
   .porta h1 { font-size: clamp(22px, 7.1vw, 26px); }
   [data-tela=porta] main { align-items: start; }
@@ -307,7 +318,6 @@ body:not([data-tela]) > :is(header, footer) { visibility: hidden; }
   .gspa { gap: clamp(7px, 2.4vw, 11px); font-size: clamp(12px, 3.6vw, 14px); }
   .aperam { margin-left: auto; height: calc(var(--alto) * .58); }
   .topo nav { order: 1; flex: 0 0 100%; justify-content: space-between; margin-top: 10px; padding: 2px 0; border: solid var(--linha); border-width: 1px 0 0; }
-  .topo:has(#atualizar:not([hidden])) #quem { display: none; }
   /* no desenho pequeno, a frase do balcão cresce para continuar legível */
   .juntos { font-size: 52px; }
   .pausar, [data-tela=inicio] .pausar { bottom: -7px; }

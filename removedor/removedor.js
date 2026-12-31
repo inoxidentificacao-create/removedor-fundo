@@ -6,12 +6,13 @@ import { desenhar, gerarArquivo, prepararCamada } from '../motor/desenho.js';
 import { area, cantos, cobre } from '../motor/quadro.js';
 import { nomeDeSaida, nomesUnicos, zip } from '../motor/saida.js';
 import { ligarAjuste } from './ajustar.js';
-import { ligarPausa } from '../tela.js';
+import { janela, ligarPausa } from '../tela.js?removedor'; // cópia própria: veja REMOVEDOR em sw.js
+import { segurar, trocando, vigiar } from '../versao.js?removedor';
 
-const VERSAO = '2.3.1';
+const VERSAO = '2.4.0';
 const $ = id => document.getElementById(id), criar = (tag, props, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
 const ABAS = { todas: 'Todas', prontas: 'Prontas', revisar: 'Revisar', outra: 'Pedir outra' };
-let fotos = [], aba = 'todas', numero = 0, aberto = false, programaPronto = false, abrindo = false, andando = false, guardado = false, emUso;
+let fotos = [], aba = 'todas', numero = 0, aberto = false, programaPronto = false, abrindo = false, andando = false, guardado = false;
 
 // Caminho de cada foto: "abrindo", "quadro" (espera a autorização), "esperando" (autorizada, na fila), "recortando" e "pronta". "erro" pode entrar no lugar de qualquer uma.
 const feita = f => f.estado === 'pronta', noQuadro = f => f.estado === 'quadro', naFila = f => f.estado === 'esperando' || f.estado === 'recortando';
@@ -67,7 +68,6 @@ function trocar(f, qual, blob) { if (f[qual]) URL.revokeObjectURL(f[qual]); f[qu
 function adicionar(arquivos) {
   const novas = [...arquivos].map(a => ({ id: ++numero, nome: a.name, arquivo: a, estado: 'abrindo', motivos: [] }));
   if (!novas.length) return;
-  emUso ??= navigator.locks?.request('identifica.fotos', { mode: 'shared' }, () => new Promise(() => {})); // enquanto houver trabalho aqui, a tela inicial não troca a versão do programa
   fotos.push(...novas); aba = 'todas'; mostrar(); andamento();
   if (programaPronto) abrirFotos(); else for (const f of novas) abrir(f, { tarefa: 'miniatura' }).then(({ antes }) => { f.antes ??= URL.createObjectURL(antes); pintar(f); }, () => {}); // na primeira vez, as fotos aparecem enquanto o programa baixa
 }
@@ -149,7 +149,7 @@ function contar() {
   const vazio = fotos.length && !fotos.some(naAba); $('vazio').hidden = !vazio; if (vazio) $('vazio').textContent = 'Nenhuma foto nesta lista.';
 }
 function mostrar() {
-  $('inicio').hidden = fotos.length > 0; $('trabalho').hidden = !fotos.length;
+  $('inicio').hidden = fotos.length > 0; $('trabalho').hidden = !fotos.length; segurar(fotos.length > 0);
   for (const f of fotos) pintar(f);
   const lista = fotos.map(f => f.el), atual = [...$('grade').children]; if (lista.length !== atual.length || lista.some((el, i) => el !== atual[i])) $('grade').replaceChildren(...lista);
   contar();
@@ -234,19 +234,25 @@ addEventListener('dragenter', e => { if (temArquivo(e)) { dentro++; cobrir(true)
 addEventListener('dragleave', e => { if (temArquivo(e) && --dentro <= 0) { dentro = 0; cobrir(false); } });
 addEventListener('dragover', e => { if (temArquivo(e)) e.preventDefault(); });
 addEventListener('drop', e => { if (!temArquivo(e)) return; e.preventDefault(); dentro = 0; cobrir(false); if (aberto && !document.querySelector('dialog[open]')) adicionar(e.dataTransfer.files); });
-addEventListener('beforeunload', e => { if (fotos.some(f => naFila(f) || feita(f) && !f.baixada || noQuadro(f) && mexido(f))) e.preventDefault(); });
+addEventListener('beforeunload', e => { if (!trocando && fotos.some(f => naFila(f) || feita(f) && !f.baixada || noQuadro(f) && mexido(f))) e.preventDefault(); });
 
 // ---------- abertura ----------
+
+// Atualizar recarrega a página, e as fotos só existem nesta janela.
+function confirmarTroca() {
+  const n = fotos.filter(f => !f.baixada && f.estado !== 'erro').length; if (!n) return true;
+  return new Promise(responder => {
+    let sim = false; const d = janela('Baixe as fotos antes de atualizar', criar('p', { textContent: `${contagem(n, 'foto ainda não foi baixada', 'fotos ainda não foram baixadas')}. Ao atualizar, ${n === 1 ? 'ela some' : 'elas somem'} daqui.` }),
+      criar('div', { className: 'botoes' }, criar('button', { className: 'principal', textContent: 'Voltar às fotos', onclick: () => d.close() }), criar('button', { className: 'contorno', textContent: 'Atualizar mesmo assim', onclick() { sim = true; d.close(); } })));
+    d.addEventListener('close', () => responder(sim));
+  });
+}
 
 // O service worker guarda o app para abrir sem internet e libera os vários núcleos. Na primeira visita é preciso recarregar uma vez.
 async function instalar() {
   if (!navigator.serviceWorker) return;
-  let atualizando = false;
   const registro = await navigator.serviceWorker.register('../sw.js', { updateViaCache: 'none' });
-  const trocar = () => { atualizando = true; registro.waiting?.postMessage('atualizar'); }, novidade = () => { if (registro.waiting && navigator.serviceWorker.controller) fotos.length ? $('atualizar').hidden = false : trocar(); };
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (atualizando) location.reload(); });
-  registro.addEventListener('updatefound', () => { const novo = registro.installing; novo?.addEventListener('statechange', () => { if (novo.state === 'installed') novidade(); }); });
-  $('atualizar').onclick = trocar; novidade();
+  vigiar(registro, { versao: VERSAO, ocupada: () => fotos.length > 0, confirmar: confirmarTroca });
   if (crossOriginIsolated) return;
   await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(r, 15000))]);
   if (registro.active && Date.now() - (+sessionStorage.recarregou || 0) > 20000) { sessionStorage.recarregou = Date.now(); location.reload(); await new Promise(() => {}); }

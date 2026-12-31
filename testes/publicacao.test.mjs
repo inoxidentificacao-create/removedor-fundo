@@ -21,9 +21,15 @@ test('a versão é a mesma nas telas e no service worker', () => {
 
 test('o service worker guarda todos os arquivos do app, e nenhum que não exista', () => {
   const lista = nome => ler('sw.js').match(new RegExp(`${nome} = \\[([^\\]]+)\\]`))[1].match(/'([^']+)'/g).map(s => s.slice(1, -1)), inicio = lista('INICIO'), removedor = lista('REMOVEDOR');
-  for (const n of [...inicio, ...removedor]) assert.ok(n.endsWith('/') ? fs.existsSync(path.join(raiz, n, 'index.html')) : fs.existsSync(path.join(raiz, n)), `falta ${n}`);
+  for (const n of [...inicio, ...removedor].map(n => n.split('?')[0])) assert.ok(n.endsWith('/') ? fs.existsSync(path.join(raiz, n, 'index.html')) : fs.existsSync(path.join(raiz, n)), `falta ${n}`);
   const codigo = tudo().filter(f => /^((motor|removedor)\/)?[^/]+\.(js|css)$|^marcas\//.test(f) && f !== 'sw.js');
   assert.deepEqual(codigo.filter(f => !(/^(motor|removedor)\//.test(f) ? removedor : inicio).includes(f)), []);
+});
+
+// Aberto pela primeira vez com uma versão nova já publicada, o removedor vem da internet enquanto o início guardado aqui ainda é o anterior.
+test('o que o removedor divide com o início vem numa cópia dele, para as duas versões nunca se misturarem', () => {
+  const pedidos = [...ler('removedor/index.html').matchAll(/<(?:link rel="stylesheet"|script)[^>]* (?:href|src)="\.\.\/([^"]+)"/g), ...ler('removedor/removedor.js').matchAll(/from '\.\.\/([^/']+)'/g), ...ler('removedor/ajustar.js').matchAll(/from '\.\.\/([^/']+)'/g)].map(m => m[1]), sw = ler('sw.js');
+  assert.ok(pedidos.length >= 3, pedidos.join(' ')); for (const p of pedidos) { assert.match(p, /\?removedor$/, p); assert.ok(sw.includes(`'${p}'`), `${p} fora da lista do service worker`); assert.ok(!/^import |^export .* from |\bimport\(/m.test(ler(p.split('?')[0])), `${p} não pode importar outro arquivo: ele viria da versão do início`); }
 });
 
 test('os arquivos grandes estão inteiros e abaixo do limite de 100 MB do GitHub', () => {

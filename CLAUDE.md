@@ -16,11 +16,11 @@
 
 ## Publicar
 
-1. Suba `VERSAO` em `app.js`, `removedor/removedor.js` e `sw.js` (precisam ser iguais). Sem isso os computadores continuam com a versão antiga.
+1. Suba `VERSAO` em `app.js`, `removedor/removedor.js` e `sw.js` (precisam ser iguais). Sem isso os computadores continuam com a versão antiga e ninguém é avisado.
 2. Arquivo novo entra em `sw.js`: lista `INICIO` se todos usam, `REMOVEDOR` se é só dele. Quem não usa o removedor não baixa os arquivos dele.
-3. Rode `node --test "testes/*.test.mjs"`, `testes/navegador.cjs` e o teste das telas em `/mnt/project-files/identifica/`.
+3. Rode `node --test "testes/*.test.mjs"`, `testes/versao.cjs`, `testes/navegador.cjs` e o teste das telas em `/mnt/project-files/identifica/`.
 4. `git push origin main main:gh-pages`. O GitHub Pages publica o ramo `gh-pages`, que é sempre igual ao `main`.
-5. Mudança que depende do banco: aplique primeiro no banco, de um jeito que a versão antiga da tela continue funcionando, e só então publique.
+5. Mudança que depende do banco: aplique primeiro no banco, de um jeito que a versão antiga da tela continue funcionando, e só então publique. Quem escolhe a hora de atualizar é a pessoa, então a tela antiga pode ficar em uso por dias.
 
 ## Visual
 
@@ -39,6 +39,9 @@
 - `motor/recorte.js` nasceu do código que gerou as 48 fotos aprovadas em 30/12/2026. Mudança ali, em `borda.js` ou em `quadro.js` exige comparar com aquelas fotos, que estão nos arquivos do projeto, não aqui.
 - **Primeiro o quadro, depois o recorte**, a pedido: a pessoa enquadra vendo a foto inteira, autoriza, e só então o fundo sai. O programa nunca muda um quadro autorizado. O 3x4 é fixo, também a pedido.
 - O quadro é guardado em pontos da foto original. O recorte leva uma folga em volta dele (1,4 vez o tamanho do quadro); se o quadro sair dessa folga, a foto original volta e é preciso autorizar de novo (`cobre`, em `motor/quadro.js`).
+- **Versão nova entra com um clique**, a pedido: o navegador traz o programa novo em segundo plano e `versao.js` mostra, no alto de todas as telas, que aquela é a anterior, com o botão Atualizar. Com a tela aberta, nada troca sozinho; sem clique, a nova entra quando todas as janelas são fechadas. Um clique leva todas as janelas, menos a que tem algo escrito ou foto aberta. Foto não fica guardada de uma versão para a outra: no removedor a troca pergunta antes, e em outra janela ela é barrada.
+- O que o removedor divide com o início (`estilo.css`, `tela.js`, `versao.js`) vem numa cópia, com `?removedor` no endereço, e não importa outro arquivo. Sem isso, abrir o removedor pela primeira vez com uma versão nova esperando juntaria pedaços das duas.
+- `sw.js` só se instala se `app.js` e `removedor.js` chegarem com a mesma `VERSAO`, escrita exatamente assim: `VERSAO = '2.4.0'`.
 - A sugestão do quadro usa uma silhueta rápida (`motor/silhueta.js`), só para isso. Quem recorta é sempre o BEN3.
 - A máscara é feita na foto reduzida, mas as cores e os fios de cabelo vêm da foto com todos os pontos. `motor/borda.js` só afina o que o modelo já marcou como borda e só onde a cor do cabelo é diferente da do fundo.
 - O arquivo tem o tamanho que a foto permite, de 900 x 1200 a 1800 x 2400, sempre 3 x 4 cm. JPG com qualidade 1: abaixo disso, até em 0,98, o Chrome guarda só um quarto das cores e a borda do cabelo borra.

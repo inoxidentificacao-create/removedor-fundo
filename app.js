@@ -2,8 +2,9 @@
 // Esconder uma caixinha é só conforto. A permissão de verdade é conferida pelo banco a cada pedido.
 import { ativar, chamar, entrar, sair, temSessao } from './banco.js';
 import { $, campo, criar, formulario, ligarPausa, mostrar } from './tela.js';
+import { vigiar } from './versao.js';
 
-const VERSAO = '2.3.1', EU = 'identifica.eu', PASSE = 'identifica.passe', HORA = 36e5;
+const VERSAO = '2.4.0', EU = 'identifica.eu', PASSE = 'identifica.passe', HORA = 36e5;
 
 // Uma linha por área. `para` diz quais papéis veem. Sem `ir`, a área ainda não existe e aparece em "Em breve".
 // `desenho` é o nome do template (área pronta) ou do símbolo (em breve) no fim de index.html.
@@ -41,7 +42,7 @@ async function conferir() {
 
 // ---------- telas ----------
 
-let recado = '', ativando = false;
+let recado = '', ativando = ''; // ativando: o código do link, enquanto a pessoa cria a senha
 const porta = (titulo, apoio, ...resto) => criar('section', { className: 'porta' }, criar('h1', { textContent: titulo }), ...(apoio ? [criar('p', { className: 'apoio' }, ...[apoio].flat())] : []), ...resto);
 
 function telaEntrar(email = '') {
@@ -53,7 +54,7 @@ function telaEntrar(email = '') {
 }
 
 async function telaAtivar(codigo) {
-  ativando = true;
+  ativando = codigo;
   mostrar('', porta('Crie a sua senha', 'Conferindo o link'));
   let convite; try { convite = await ativar(codigo); } catch (e) {
     const usado = e.status === 410 || e.status === 400;
@@ -88,7 +89,7 @@ const semResposta = (oque, denovo) => mostrar('', porta(`Não deu para abrir ${o
 // ---------- caminho ----------
 
 function rota() {
-  const [nome, codigo] = location.hash.slice(1).split('='), pessoa = eu(); ativando = false;
+  const [nome, codigo] = location.hash.slice(1).split('='), pessoa = eu(); ativando = '';
   $('conta').hidden = !pessoa; $('inicio').hidden = !(nome === 'gestao' && pessoa?.papel === 'gestor');
   const [primeiro, ...resto] = (pessoa?.nome ?? '').split(' '); $('quem').replaceChildren(primeiro, criar('span', { textContent: ` ${resto.join(' ')}` })); // no celular só cabe o primeiro nome
   if (nome === 'ativar') { history.replaceState(null, '', location.pathname); return telaAtivar(codigo); } // o código não fica no endereço nem no histórico do navegador
@@ -111,18 +112,14 @@ addEventListener('click', e => { const d = e.target; if (d.tagName !== 'DIALOG' 
 addEventListener('hashchange', rota);
 addEventListener('storage', e => { const papel = x => JSON.parse(x ?? 'null')?.papel; if (e.key === EU && !ativando && papel(e.oldValue) !== papel(e.newValue)) rota(); }); // entrou ou saiu em outra janela
 
-// Guarda o programa para abrir rápido e sem internet, e troca de versão quando ninguém perde nada com isso.
+// Guarda o programa para abrir rápido e sem internet, e avisa quando há uma versão mais nova.
 async function instalar() {
   if (!navigator.serviceWorker) return;
-  const endereco = globalThis.trustedTypes?.createPolicy('identifica', { createScriptURL: () => 'sw.js' }).createScriptURL('') ?? 'sw.js', registro = await navigator.serviceWorker.register(endereco, { updateViaCache: 'none' });
-  let trocando = false; const trocar = () => { trocando = true; registro.waiting?.postMessage('atualizar'); };
-  const novidade = async () => {
-    if (!registro.waiting || !navigator.serviceWorker.controller) return;
-    const fotosAbertas = (await navigator.locks.query()).held.some(l => l.name === 'identifica.fotos'), digitando = ativando || document.querySelector('dialog[open]') || [...document.querySelectorAll('input')].some(i => !i.readOnly && i.value);
-    fotosAbertas || digitando ? $('atualizar').hidden = false : trocar();
-  };
-  $('atualizar').onclick = trocar; navigator.serviceWorker.addEventListener('controllerchange', () => { if (trocando) location.reload(); });
-  registro.addEventListener('updatefound', () => { const novo = registro.installing; novo?.addEventListener('statechange', () => { if (novo.state === 'installed') novidade(); }); }); novidade();
+  const endereco = globalThis.trustedTypes?.createPolicy('identifica', { createScriptURL: () => 'sw.js' }).createScriptURL('') ?? 'sw.js';
+  vigiar(await navigator.serviceWorker.register(endereco, { updateViaCache: 'none' }), {
+    versao: VERSAO, ocupada: () => ativando || document.querySelector('dialog[open]') || [...document.querySelectorAll('input')].some(i => !i.readOnly && i.value),
+    confirmar() { if (ativando) history.replaceState(null, '', `#ativar=${ativando}`); return true; }, // quem está criando a senha volta para o mesmo link, que já tinha saído do endereço
+  });
 }
 
 if (self === top) { rota(); if (eu() && !ativando && location.hash !== '#removedor') conferir(); instalar().catch(e => console.warn('Sem service worker:', e.message)); }
